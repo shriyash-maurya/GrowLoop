@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — GrowLoop Verified</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-mark">G</div>GrowLoop <span>Verified</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="tracks.html">Career Tracks</a></li>
+      <li><a href="recruiters.html">For Recruiters</a></li>
+      <li><a href="pricing.html" class="active">Pricing</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+      <a href="register.html" class="btn btn-gold btn-sm">Get Verified →</a>
+    </div>
+    <div class="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" style="display:none">
+    <a href="index.html">Home</a><a href="how-it-works.html">How It Works</a>
+    <a href="tracks.html">Career Tracks</a><a href="recruiters.html">For Recruiters</a><a href="pricing.html">Pricing</a>
+    <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border)">
+      <a href="login.html" class="btn btn-ghost btn-full">Login</a>
+      <a href="register.html" class="btn btn-gold btn-full">Get Verified →</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="hero-eyebrow" style="margin:0 auto 1rem;width:fit-content"><span class="pulse"></span> Simple Pricing</div>
+    <h1>Transparent. One-Time. Affordable.</h1>
+    <p>No subscriptions, no hidden fees. Pay once, get verified forever.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Toggle -->
+    <div style="display:flex;justify-content:center;margin-bottom:3rem" data-reveal>
+      <div class="auth-toggle" style="width:300px">
+        <button class="active" onclick="switchPricingTab('student',this)">For Students</button>
+        <button onclick="switchPricingTab('recruiter',this)">For Recruiters</button>
+      </div>
+    </div>
+
+    <!-- STUDENT PRICING -->
+    <div id="pricing-student" data-reveal>
+      <div class="section-header center" style="margin-bottom:2rem">
+        <div class="section-tag">Student Plans</div>
+        <h2 class="section-title">Get Verified From ₹99</h2>
+        <p class="section-desc">One-time fee. Lifetime verified profile. 70–80% refund if not placed in 2 months.</p>
+      </div>
+      <div class="pricing-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+        <div class="pricing-card">
+          <div class="plan-name">🌐 Web Developer</div>
+          <div class="plan-price"><sup>₹</sup>99</div>
+          <div class="plan-desc">Entry-level web dev verification.</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Manual profile review</li>
+            <li><span class="check">✓</span> 30-min technical interview</li>
+            <li><span class="check">✓</span> Verification badge + score</li>
+            <li><span class="check">✓</span> Talent pool listing</li>
+            <li><span class="check">✓</span> <strong>₹70 refund</strong> if not placed</li>
+          </ul>
+          <a href="register.html?track=web-developer" class="btn btn-outline-gold btn-full">Apply Now →</a>
+        </div>
+        <div class="pricing-card">
+          <div class="plan-name">🎨 Frontend Developer</div>
+          <div class="plan-price"><sup>₹</sup>99</div>
+          <div class="plan-desc">React/Vue frontend specialist track.</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Manual profile review</li>
+            <li><span class="check">✓</span> 30-min technical interview</li>
+            <li><span class="check">✓</span> Verification badge + score</li>
+            <li><span class="check">✓</span> Talent pool listing</li>
+            <li><span class="check">✓</span> <strong>₹70 refund</strong> if not placed</li>
+          </ul>
+          <a href="register.html?track=frontend-developer" class="btn btn-outline-gold btn-full">Apply Now →</a>
+        </div>
+        <div class="pricing-card">
+          <div class="plan-name">⚙️ Backend Developer</div>
+          <div class="plan-price"><sup>₹</sup>149</div>
+          <div class="plan-desc">Node.js / Java backend track.</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Manual profile review</li>
+            <li><span class="check">✓</span> 30-min technical interview</li>
+            <li><span class="check">✓</span> Verification badge + score</li>
+            <li><span class="check">✓</span> Talent pool listing</li>
+            <li><span class="check">✓</span> <strong>₹112 refund</strong> if not placed</li>
+          </ul>
+          <a href="register.html?track=backend-developer" class="btn btn-outline-gold btn-full">Apply Now →</a>
+        </div>
+        <div class="pricing-card featured">
+          <div class="plan-name">🚀 Full Stack Developer</div>
+          <div class="plan-price"><sup>₹</sup>199</div>
+          <div class="plan-desc">The complete developer package. Most hired track.</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Manual profile review</li>
+            <li><span class="check">✓</span> 30-min technical interview</li>
+            <li><span class="check">✓</span> Verification badge + score</li>
+            <li><span class="check">✓</span> Talent pool listing</li>
+            <li><span class="check">✓</span> <strong>₹149 refund</strong> if not placed</li>
+          </ul>
+          <a href="register.html?track=full-stack-developer" class="btn btn-gold btn-full">Apply Now →</a>
+        </div>
+        <div class="pricing-card">
+          <div class="plan-name">🐍 Python Developer</div>
+          <div class="plan-price"><sup>₹</sup>149</div>
+          <div class="plan-desc">Python scripting and web dev track.</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Manual profile review</li>
+            <li><span class="check">✓</span> 30-min technical interview</li>
+            <li><span class="check">✓</span> Verification badge + score</li>
+            <li><span class="check">✓</span> Talent pool listing</li>
+            <li><span class="check">✓</span> <strong>₹112 refund</strong> if not placed</li>
+          </ul>
+          <a href="register.html?track=python-developer" class="btn btn-outline-gold btn-full">Apply Now →</a>
+        </div>
+        <div class="pricing-card">
+          <div class="plan-name">🔐 Cybersecurity Analyst</div>
+          <div class="plan-price"><sup>₹</sup>249</div>
+          <div class="plan-desc">Security-focused advanced verification.</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Manual profile review</li>
+            <li><span class="check">✓</span> 30-min technical interview</li>
+            <li><span class="check">✓</span> Verification badge + score</li>
+            <li><span class="check">✓</span> Talent pool listing</li>
+            <li><span class="check">✓</span> <strong>₹187 refund</strong> if not placed</li>
+          </ul>
+          <a href="register.html?track=cybersecurity-analyst" class="btn btn-outline-gold btn-full">Apply Now →</a>
+        </div>
+        <div class="pricing-card">
+          <div class="plan-name">📊 Data Analyst</div>
+          <div class="plan-price"><sup>₹</sup>199</div>
+          <div class="plan-desc">Data, SQL, and visualization track.</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Manual profile review</li>
+            <li><span class="check">✓</span> 30-min technical interview</li>
+            <li><span class="check">✓</span> Verification badge + score</li>
+            <li><span class="check">✓</span> Talent pool listing</li>
+            <li><span class="check">✓</span> <strong>₹149 refund</strong> if not placed</li>
+          </ul>
+          <a href="register.html?track=data-analyst" class="btn btn-outline-gold btn-full">Apply Now →</a>
+        </div>
+        <div class="pricing-card">
+          <div class="plan-name">✏️ UI/UX Designer</div>
+          <div class="plan-price"><sup>₹</sup>149</div>
+          <div class="plan-desc">Figma and user experience design track.</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Manual profile review</li>
+            <li><span class="check">✓</span> 30-min technical interview</li>
+            <li><span class="check">✓</span> Verification badge + score</li>
+            <li><span class="check">✓</span> Talent pool listing</li>
+            <li><span class="check">✓</span> <strong>₹112 refund</strong> if not placed</li>
+          </ul>
+          <a href="register.html?track=uiux-designer" class="btn btn-outline-gold btn-full">Apply Now →</a>
+        </div>
+      </div>
+
+      <!-- Refund Policy Box -->
+      <div style="margin-top:3rem;background:var(--gold-pale);border:1px solid var(--border2);border-radius:var(--radius);padding:2rem" data-reveal>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center">
+          <div>
+            <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:.75rem;color:var(--gold)">💸 Our Refund Guarantee</h3>
+            <p style="font-size:.9rem;color:var(--muted);line-height:1.75;margin-bottom:1rem">If you don't get selected by any recruiter within <strong style="color:var(--white)">2 months</strong> of your profile going live, we refund <strong style="color:var(--white)">70–80% of your fee</strong>. No questions asked.</p>
+            <p style="font-size:.82rem;color:var(--muted)">We retain ₹50 to cover our team's review and interview costs. Your verified profile <strong style="color:var(--white)">stays active permanently</strong> — companies can still find and hire you even after the refund.</p>
+          </div>
+          <div>
+            <table style="width:100%;border-collapse:collapse;font-size:.875rem">
+              <thead><tr><th style="text-align:left;padding:.5rem;color:var(--gold);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em">Track</th><th style="text-align:left;padding:.5rem;color:var(--gold);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em">Paid</th><th style="text-align:left;padding:.5rem;color:var(--gold);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em">Refund</th><th style="text-align:left;padding:.5rem;color:var(--gold);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em">We Keep</th></tr></thead>
+              <tbody>
+                <tr><td style="padding:.5rem;border-top:1px solid var(--border)">Web / Frontend</td><td style="padding:.5rem;border-top:1px solid var(--border)">₹99</td><td style="padding:.5rem;border-top:1px solid var(--border);color:var(--teal2)">₹70</td><td style="padding:.5rem;border-top:1px solid var(--border);color:var(--muted)">₹29</td></tr>
+                <tr><td style="padding:.5rem;border-top:1px solid var(--border)">Backend / Python / UI/UX</td><td style="padding:.5rem;border-top:1px solid var(--border)">₹149</td><td style="padding:.5rem;border-top:1px solid var(--border);color:var(--teal2)">₹112</td><td style="padding:.5rem;border-top:1px solid var(--border);color:var(--muted)">₹37</td></tr>
+                <tr><td style="padding:.5rem;border-top:1px solid var(--border)">Full Stack / Data</td><td style="padding:.5rem;border-top:1px solid var(--border)">₹199</td><td style="padding:.5rem;border-top:1px solid var(--border);color:var(--teal2)">₹149</td><td style="padding:.5rem;border-top:1px solid var(--border);color:var(--muted)">₹50</td></tr>
+                <tr><td style="padding:.5rem;border-top:1px solid var(--border)">Cybersecurity</td><td style="padding:.5rem;border-top:1px solid var(--border)">₹249</td><td style="padding:.5rem;border-top:1px solid var(--border);color:var(--teal2)">₹187</td><td style="padding:.5rem;border-top:1px solid var(--border);color:var(--muted)">₹62</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECRUITER PRICING -->
+    <div id="pricing-recruiter" class="hidden" data-reveal>
+      <div class="section-header center" style="margin-bottom:2rem">
+        <div class="section-tag">Recruiter Plans</div>
+        <h2 class="section-title">Hire Verified Talent</h2>
+        <p class="section-desc">One-time payment. Access a curated pool of pre-screened, interview-ready candidates.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price"><sup>₹</sup>2,000</div>
+          <div class="plan-desc">Best for startups with 1–2 open positions.</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> <strong>20 verified profiles</strong></li>
+            <li><span class="check">✓</span> Filter by track, rank, skills</li>
+            <li><span class="check">✓</span> Score & rank visible</li>
+            <li><span class="check">✓</span> Platform messaging</li>
+            <li><span class="check">✓</span> 30-day access</li>
+          </ul>
+          <a href="register.html?role=recruiter&plan=starter" class="btn btn-outline-gold btn-full">Get Starter →</a>
+        </div>
+        <div class="pricing-card featured">
+          <div class="plan-name">Growth</div>
+          <div class="plan-price"><sup>₹</sup>5,000</div>
+          <div class="plan-desc">For growing teams filling multiple roles.</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> <strong>75 verified profiles</strong></li>
+            <li><span class="check">✓</span> Advanced filters + availability</li>
+            <li><span class="check">✓</span> Interview notes access</li>
+            <li><span class="check">✓</span> Shortlist & internal notes</li>
+            <li><span class="check">✓</span> Email support</li>
+            <li><span class="check">✓</span> 60-day access</li>
+          </ul>
+          <a href="register.html?role=recruiter&plan=growth" class="btn btn-gold btn-full">Get Growth →</a>
+        </div>
+        <div class="pricing-card">
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-price"><sup>₹</sup>10,000</div>
+          <div class="plan-desc">High-volume hiring with dedicated support.</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> <strong>Unlimited profiles</strong></li>
+            <li><span class="check">✓</span> Custom screening criteria</li>
+            <li><span class="check">✓</span> Priority support (24hr SLA)</li>
+            <li><span class="check">✓</span> Interview recordings access</li>
+            <li><span class="check">✓</span> Dedicated account manager</li>
+            <li><span class="check">✓</span> 90-day access</li>
+          </ul>
+          <a href="register.html?role=recruiter&plan=enterprise" class="btn btn-outline-gold btn-full">Contact Sales →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-alt">
+  <div class="container" style="max-width:800px">
+    <div class="section-header center" data-reveal>
+      <div class="section-tag">FAQ</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+    <div id="faq-list" data-reveal></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2 class="cta-title">Still Have Questions?</h2>
+    <p class="cta-desc">Reach out to us at <strong style="color:var(--gold)">hello@growloopverified.com</strong> — we respond within 24 hours.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="register.html" class="btn btn-gold btn-lg">Get Verified — From ₹99 →</a>
+      <a href="register.html?role=recruiter" class="btn btn-ghost btn-lg">Recruit Talent</a>
+    </div>
+  </div>
+</section>
+
+<footer style="background:var(--navy2);border-top:1px solid var(--border);padding:2rem 0">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+      <a href="index.html" class="nav-logo"><div class="logo-mark">G</div>GrowLoop <span>Verified</span></a>
+      <span style="font-size:.82rem;color:var(--muted)">© 2025 GrowLoop Verified. Made with ❤️ in India 🇮🇳</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container"></div>
+<script src="js/main.js"></script>
+<script>
+function switchPricingTab(tab, btn) {
+  document.querySelectorAll('.auth-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('pricing-student').classList.toggle('hidden', tab !== 'student');
+  document.getElementById('pricing-recruiter').classList.toggle('hidden', tab !== 'recruiter');
+}
+const faqs = [
+  { q:'What is the verification fee used for?', a:'It covers our team\'s time for a full manual review of your profile, projects, and certificates, plus the 30-minute technical interview session. No profit margin is built into student fees — we make money from recruiter plans.' },
+  { q:'What happens if I fail the verification?', a:'If your profile is rejected during manual review (e.g., fraudulent certificates), you\'ll be notified with reasons and given a chance to reapply after improvements. Interview feedback is always provided.' },
+  { q:'How long does verification take?', a:'Typically 5–10 business days from payment. You\'ll receive an email when your review is complete and your interview is scheduled.' },
+  { q:'Is my phone number shown publicly?', a:'Never. Recruiters can only contact you through the GrowLoop platform. Your privacy is fully protected.' },
+  { q:'Can I apply to multiple tracks?', a:'Yes, but each track requires a separate verification. Most students start with one track and add more after being hired.' },
+  { q:'What is the refund process?', a:'If 2 months pass after your profile goes live without a recruiter selecting you, email us at refund@growloopverified.com. We process refunds within 7 business days. Your profile remains active post-refund.' },
+  { q:'As a recruiter, can I post jobs directly?', a:'The current platform focuses on talent discovery rather than job posting. Recruiters browse verified candidates and contact them directly. Job board features are planned for Q3 2025.' },
+];
+document.getElementById('faq-list').innerHTML = faqs.map((f,i) => `
+  <div style="border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:.75rem;overflow:hidden">
+    <div style="padding:1.1rem 1.25rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.9rem" onclick="toggleFaq(${i})">
+      <span>${f.q}</span>
+      <span id="faq-icon-${i}" style="color:var(--gold);font-size:1.1rem;transition:transform .2s">+</span>
+    </div>
+    <div id="faq-body-${i}" style="display:none;padding:0 1.25rem 1.1rem;font-size:.875rem;color:var(--muted);line-height:1.7">${f.a}</div>
+  </div>`).join('');
+function toggleFaq(i) {
+  const body = document.getElementById('faq-body-' + i);
+  const icon = document.getElementById('faq-icon-' + i);
+  const open = body.style.display !== 'none';
+  body.style.display = open ? 'none' : 'block';
+  icon.textContent = open ? '+' : '−';
+  icon.style.transform = open ? '' : 'rotate(45deg)';
+}
+</script>
+</body>
+</html>

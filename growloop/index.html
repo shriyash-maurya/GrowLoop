@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrowLoop Verified — India's Verified Student Talent Network</title>
+<meta name="description" content="Every candidate on GrowLoop is manually reviewed, scored, and verified. India's most trusted student talent network for recruiters.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-mark">G</div>
+      GrowLoop <span>Verified</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="tracks.html">Career Tracks</a></li>
+      <li><a href="recruiters.html">For Recruiters</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-badge">🇮🇳 India's #1 Verified Talent Network</div>
+      <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+      <a href="register.html" class="btn btn-gold btn-sm">Get Verified →</a>
+    </div>
+    <div class="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" style="display:none">
+    <a href="index.html">Home</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="tracks.html">Career Tracks</a>
+    <a href="recruiters.html">For Recruiters</a>
+    <a href="pricing.html">Pricing</a>
+    <div class="mobile-actions" style="display:flex;flex-direction:column;gap:.5rem;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border)">
+      <a href="login.html" class="btn btn-ghost btn-full">Login</a>
+      <a href="register.html" class="btn btn-gold btn-full">Get Verified →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-eyebrow"><span class="pulse"></span> India's Verified Student Talent Network</div>
+      <h1 class="hero-title">
+        Not Just a Profile.<br>
+        <span class="accent">A Verified Guarantee.</span>
+      </h1>
+      <p class="hero-desc">
+        Every GrowLoop candidate is manually reviewed, technically interviewed, scored out of 100, and ranked. Give recruiters what they actually want — proof, not promises.
+      </p>
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-gold btn-lg">Get Verified Now →</a>
+        <a href="recruiters.html" class="btn btn-ghost btn-lg">Hire Verified Talent</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item">
+          <span class="trust-num" data-counter="2400">0</span>
+          <span class="trust-lbl">Verified Students</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-num" data-counter="380">0</span>
+          <span class="trust-lbl">Companies Hiring</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-num" data-counter="94">0</span>
+          <span class="trust-lbl">% Placement Rate</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-num" data-counter="8">0</span>
+          <span class="trust-lbl">Career Tracks</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card" data-reveal>
+        <div class="verified-badge-large">✦ GrowLoop Verified Candidates</div>
+        <div class="candidate-row">
+          <div class="cand-av" style="background:linear-gradient(135deg,#D4A843,#F0C060)">AK</div>
+          <div class="cand-info">
+            <div class="cand-name">Aryan Kumar</div>
+            <div class="cand-track">Full Stack Developer</div>
+          </div>
+          <div class="cand-score">
+            <div class="score-num">92</div>
+            <div class="score-lbl">/100</div>
+            <div class="rank-badge rank-platinum mt-1">PLATINUM</div>
+          </div>
+        </div>
+        <div class="candidate-row">
+          <div class="cand-av" style="background:linear-gradient(135deg,#0EA5A0,#14C4BF)">PS</div>
+          <div class="cand-info">
+            <div class="cand-name">Priya Sharma</div>
+            <div class="cand-track">Python Developer</div>
+          </div>
+          <div class="cand-score">
+            <div class="score-num">85</div>
+            <div class="score-lbl">/100</div>
+            <div class="rank-badge rank-gold mt-1">GOLD</div>
+          </div>
+        </div>
+        <div class="candidate-row">
+          <div class="cand-av" style="background:linear-gradient(135deg,#8B5CF6,#A78BFA)">RM</div>
+          <div class="cand-info">
+            <div class="cand-name">Rahul Mishra</div>
+            <div class="cand-track">Data Analyst</div>
+          </div>
+          <div class="cand-score">
+            <div class="score-num">78</div>
+            <div class="score-lbl">/100</div>
+            <div class="rank-badge rank-silver mt-1">SILVER</div>
+          </div>
+        </div>
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:0.78rem;color:var(--muted)">All candidates manually verified ✦</span>
+          <a href="recruiters.html" class="btn btn-gold btn-sm">Browse All →</a>
+        </div>
+      </div>
+      <div class="float-stat float-stat-1">
+        <div class="fs-num">94%</div>
+        <div style="font-size:0.72rem;color:var(--muted)">Placement Rate</div>
+      </div>
+      <div class="float-stat float-stat-2">
+        <div class="fs-num">8.2 days</div>
+        <div style="font-size:0.72rem;color:var(--muted)">Avg. Time to Hire</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY GROWLOOP -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header center" data-reveal>
+      <div class="section-tag">The Problem We Solve</div>
+      <h2 class="section-title">Why Recruiters Are Tired of Job Portals</h2>
+      <p class="section-desc">Traditional platforms give you thousands of unverified profiles. GrowLoop gives you a curated, scored, interview-ready talent pool.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:stretch" data-reveal>
+      <div style="background:rgba(252,129,129,0.05);border:1px solid rgba(252,129,129,0.2);border-radius:var(--radius);padding:2rem">
+        <div style="font-size:1.5rem;margin-bottom:1rem">😩</div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;color:#FC8181">Traditional Job Portals</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.65rem">
+          <li style="font-size:.875rem;color:var(--muted);display:flex;gap:.5rem"><span style="color:#FC8181">✗</span> Thousands of unverified applicants</li>
+          <li style="font-size:.875rem;color:var(--muted);display:flex;gap:.5rem"><span style="color:#FC8181">✗</span> No skill validation whatsoever</li>
+          <li style="font-size:.875rem;color:var(--muted);display:flex;gap:.5rem"><span style="color:#FC8181">✗</span> Fake certificates and inflated resumes</li>
+          <li style="font-size:.875rem;color:var(--muted);display:flex;gap:.5rem"><span style="color:#FC8181">✗</span> Weeks spent screening just to find 5 good fits</li>
+          <li style="font-size:.875rem;color:var(--muted);display:flex;gap:.5rem"><span style="color:#FC8181">✗</span> No communication assessment</li>
+          <li style="font-size:.875rem;color:var(--muted);display:flex;gap:.5rem"><span style="color:#FC8181">✗</span> Hiring takes 6–8 weeks on average</li>
+        </ul>
+      </div>
+      <div style="background:var(--gold-pale);border:1px solid var(--border2);border-radius:var(--radius);padding:2rem">
+        <div style="font-size:1.5rem;margin-bottom:1rem">✦</div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;color:var(--gold)">GrowLoop Verified</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.65rem">
+          <li style="font-size:.875rem;color:var(--muted);display:flex;gap:.5rem"><span style="color:var(--teal2)">✓</span> Every candidate <strong style="color:var(--white)">manually reviewed</strong></li>
+          <li style="font-size:.875rem;color:var(--muted);display:flex;gap:.5rem"><span style="color:var(--teal2)">✓</span> <strong style="color:var(--white)">Technical interview</strong> by our team</li>
+          <li style="font-size:.875rem;color:var(--muted);display:flex;gap:.5rem"><span style="color:var(--teal2)">✓</span> Projects <strong style="color:var(--white)">fraud-checked</strong></li>
+          <li style="font-size:.875rem;color:var(--muted);display:flex;gap:.5rem"><span style="color:var(--teal2)">✓</span> <strong style="color:var(--white)">Scored out of 100</strong> with detailed breakdown</li>
+          <li style="font-size:.875rem;color:var(--muted);display:flex;gap:.5rem"><span style="color:var(--teal2)">✓</span> Communication rating included</li>
+          <li style="font-size:.875rem;color:var(--muted);display:flex;gap:.5rem"><span style="color:var(--teal2)">✓</span> Hire in <strong style="color:var(--white)">8 days average</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS PREVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="section-header center" data-reveal>
+      <div class="section-tag">Student Journey</div>
+      <h2 class="section-title">6 Steps to Getting Verified</h2>
+      <p class="section-desc">Our rigorous process ensures only genuinely skilled candidates carry the GrowLoop Verified badge.</p>
+    </div>
+    <div class="steps-grid" data-reveal>
+      <div class="step-item">
+        <div class="step-icon">📝</div>
+        <div class="step-title">Register & Build Profile</div>
+        <div class="step-desc">Add skills, projects, GitHub, certificates, education, and more.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-icon">🎯</div>
+        <div class="step-title">Select Career Track</div>
+        <div class="step-desc">Choose your path. Pay a one-time verification fee of ₹99–₹249.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-icon">🔍</div>
+        <div class="step-title">Manual Review</div>
+        <div class="step-desc">Our team verifies all your projects, GitHub, and certificates.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-icon">🎙️</div>
+        <div class="step-title">Technical Interview</div>
+        <div class="step-desc">A 30-min session covering technical depth and communication.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-icon">📊</div>
+        <div class="step-title">Score & Rank</div>
+        <div class="step-desc">Get your score out of 100. Earn Platinum, Gold, Silver, or Bronze rank.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-icon">🌟</div>
+        <div class="step-title">Go Live</div>
+        <div class="step-desc">Your profile enters the verified talent pool — visible to top recruiters.</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem" data-reveal>
+      <a href="how-it-works.html" class="btn btn-outline-gold btn-lg">See Full Process →</a>
+    </div>
+  </div>
+</section>
+
+<!-- RANK BANDS -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header center" data-reveal>
+      <div class="section-tag">Talent Ranks</div>
+      <h2 class="section-title">Four Tiers of Verified Excellence</h2>
+      <p class="section-desc">Every verified candidate is ranked so recruiters can immediately identify the level of talent they need.</p>
+    </div>
+    <div class="rank-bands" data-reveal>
+      <div class="rank-band platinum">
+        <div class="rank-icon">💎</div>
+        <div class="rank-name">Platinum</div>
+        <div class="rank-range">Score 90–100</div>
+        <div style="margin-top:.75rem;font-size:.8rem;color:var(--muted)">Top 5% of candidates. Exceptional skill, communication, and project quality.</div>
+      </div>
+      <div class="rank-band gold-band">
+        <div class="rank-icon">🥇</div>
+        <div class="rank-name">Gold</div>
+        <div class="rank-range">Score 80–89</div>
+        <div style="margin-top:.75rem;font-size:.8rem;color:var(--muted)">Strong all-around candidate. Job-ready with solid project experience.</div>
+      </div>
+      <div class="rank-band silver">
+        <div class="rank-icon">🥈</div>
+        <div class="rank-name">Silver</div>
+        <div class="rank-range">Score 70–79</div>
+        <div style="margin-top:.75rem;font-size:.8rem;color:var(--muted)">Good foundation with clear growth potential. Ideal for junior roles.</div>
+      </div>
+      <div class="rank-band bronze">
+        <div class="rank-icon">🥉</div>
+        <div class="rank-name">Bronze</div>
+        <div class="rank-range">Score 60–69</div>
+        <div style="margin-top:.75rem;font-size:.8rem;color:var(--muted)">Entry-level verified talent. Motivated learners ready for internship roles.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCORING SYSTEM -->
+<section class="section section-alt">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center">
+      <div data-reveal>
+        <div class="section-tag">Scoring System</div>
+        <h2 class="section-title">How Scores Are Calculated</h2>
+        <p class="section-desc" style="margin-bottom:1.5rem">A transparent, multi-dimensional score that evaluates the whole candidate — not just a resume.</p>
+        <a href="how-it-works.html" class="btn btn-outline-gold">Learn More →</a>
+      </div>
+      <div class="card" style="padding:1.5rem" data-reveal>
+        <table class="score-table">
+          <thead>
+            <tr><th>Category</th><th>Weight</th><th>Score</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Projects</strong></td>
+              <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill" style="width:35%"></div></div><span class="score-pct">35%</span></div></td>
+              <td style="font-weight:600;color:var(--gold)">35/35</td>
+            </tr>
+            <tr>
+              <td><strong>Technical Skills</strong></td>
+              <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill" style="width:30%"></div></div><span class="score-pct">30%</span></div></td>
+              <td style="font-weight:600;color:var(--gold)">27/30</td>
+            </tr>
+            <tr>
+              <td><strong>Communication</strong></td>
+              <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill" style="width:15%"></div></div><span class="score-pct">15%</span></div></td>
+              <td style="font-weight:600;color:var(--gold)">13/15</td>
+            </tr>
+            <tr>
+              <td><strong>GitHub Activity</strong></td>
+              <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill" style="width:10%"></div></div><span class="score-pct">10%</span></div></td>
+              <td style="font-weight:600;color:var(--gold)">9/10</td>
+            </tr>
+            <tr>
+              <td><strong>Learning Consistency</strong></td>
+              <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill" style="width:10%"></div></div><span class="score-pct">10%</span></div></td>
+              <td style="font-weight:600;color:var(--gold)">8/10</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr style="background:var(--gold-pale)">
+              <td colspan="2" style="font-weight:700;color:var(--gold)">Total Score</td>
+              <td style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:800;color:var(--gold)">92/100 💎</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header center" data-reveal>
+      <div class="section-tag">Success Stories</div>
+      <h2 class="section-title">Students Who Got Verified. Got Hired.</h2>
+    </div>
+    <div class="testimonials-grid" data-reveal>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">GrowLoop verification gave me the credibility I needed. Within 3 weeks of getting my Gold badge, a Bangalore startup offered me a full-stack role at ₹6.5 LPA.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#D4A843,#F0C060)">AK</div>
+          <div>
+            <div class="testi-name">Aryan Kumar</div>
+            <div class="testi-role">Full Stack Dev, Gold Rank · Hired at TechFlow</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I applied to 50+ LinkedIn jobs with no response. Got GrowLoop verified in 2 weeks, and had 4 interview calls in the first month. The badge does the talking.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#0EA5A0,#14C4BF)">PS</div>
+          <div>
+            <div class="testi-name">Priya Sharma</div>
+            <div class="testi-role">Python Dev, Platinum Rank · Hired at DataNest</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">As a recruiter, GrowLoop saves us 3–4 weeks of screening. Every candidate we interview from here already has proof of skills. The ROI is undeniable.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#8B5CF6,#A78BFA)">SR</div>
+          <div>
+            <div class="testi-name">Sunita Rao</div>
+            <div class="testi-role">Head of HR, PixelMind Technologies</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFUND POLICY HIGHLIGHT -->
+<section class="section section-dark">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem" data-reveal>
+      <div class="card card-accent-top" style="padding:1.75rem;text-align:center">
+        <div style="font-size:2rem;margin-bottom:.75rem">💸</div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.5rem">70–80% Refund Policy</h3>
+        <p style="font-size:.85rem;color:var(--muted);line-height:1.6">Not placed within 2 months? Get ₹149 back on a ₹199 plan. We keep only ₹50 — your profile stays active.</p>
+      </div>
+      <div class="card card-accent-top" style="padding:1.75rem;text-align:center">
+        <div style="font-size:2rem;margin-bottom:.75rem">♾️</div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.5rem">Permanent Talent Pool</h3>
+        <p style="font-size:.85rem;color:var(--muted);line-height:1.6">Even after a refund, your verified profile stays searchable. Companies keep discovering you.</p>
+      </div>
+      <div class="card card-accent-top" style="padding:1.75rem;text-align:center">
+        <div style="font-size:2rem;margin-bottom:.75rem">🔒</div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.5rem">Privacy First</h3>
+        <p style="font-size:.85rem;color:var(--muted);line-height:1.6">Your phone number is never shown publicly. Recruiters contact you only through our platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="hero-eyebrow" style="margin:0 auto 1.5rem;width:fit-content"><span class="pulse"></span> Limited Spots Available Per Track</div>
+    <h2 class="cta-title">Ready to Stand Out?<br><span class="text-gold">Get Your Verification Badge Today.</span></h2>
+    <p class="cta-desc">Join 2,400+ verified students who are already getting discovered by India's top startups and tech companies.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="register.html" class="btn btn-gold btn-lg">Start Verification — From ₹99 →</a>
+      <a href="tracks.html" class="btn btn-ghost btn-lg">View All Career Tracks</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:1rem">
+          <div class="logo-mark">G</div>
+          GrowLoop <span>Verified</span>
+        </a>
+        <p>India's most trusted verified student talent network. Every candidate is manually reviewed, technically interviewed, and scored.</p>
+        <div class="social-links" style="margin-top:1.25rem">
+          <a class="social-link" href="#">𝕏</a>
+          <a class="social-link" href="#">in</a>
+          <a class="social-link" href="#">📷</a>
+          <a class="social-link" href="#">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>For Students</h4>
+        <ul>
+          <li><a href="register.html">Get Verified</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="tracks.html">Career Tracks</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>For Recruiters</h4>
+        <ul>
+          <li><a href="recruiters.html">Browse Talent</a></li>
+          <li><a href="pricing.html#recruiter">Recruiter Plans</a></li>
+          <li><a href="register.html?role=recruiter">Register Company</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 GrowLoop Verified. Made with ❤️ in India 🇮🇳</span>
+      <span>All candidate verifications are performed by trained reviewers.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

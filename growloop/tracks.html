@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Tracks — GrowLoop Verified</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-mark">G</div>GrowLoop <span>Verified</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li><li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="tracks.html" class="active">Career Tracks</a></li>
+      <li><a href="recruiters.html">For Recruiters</a></li><li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+      <a href="register.html" class="btn btn-gold btn-sm">Get Verified →</a>
+    </div>
+    <div class="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" style="display:none">
+    <a href="index.html">Home</a><a href="how-it-works.html">How It Works</a><a href="tracks.html">Career Tracks</a>
+    <a href="recruiters.html">For Recruiters</a><a href="pricing.html">Pricing</a>
+    <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border)">
+      <a href="login.html" class="btn btn-ghost btn-full">Login</a>
+      <a href="register.html" class="btn btn-gold btn-full">Get Verified →</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="hero-eyebrow" style="margin:0 auto 1rem;width:fit-content"><span class="pulse"></span> 8 Verified Career Tracks</div>
+    <h1>Choose Your Career Track</h1>
+    <p>Each track is tailored with specific assessment criteria, skill tests, and recruiter networks. Start with the path that matches your skills.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Tracks Table -->
+    <div class="tracks-table-wrap mb-4" data-reveal>
+      <table class="tracks-table">
+        <thead>
+          <tr>
+            <th>Career Track</th>
+            <th>Verification Fee</th>
+            <th>Key Skills Assessed</th>
+            <th>Avg. Salary Range</th>
+            <th>Demand</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="track-name">🌐 Web Developer</div><div class="track-duration">Review in 5–7 days</div></td>
+            <td><div class="track-fee">₹99</div></td>
+            <td><div style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="skill-pill">HTML/CSS</span><span class="skill-pill">JavaScript</span><span class="skill-pill">Responsive</span></div></td>
+            <td style="font-size:.875rem;color:var(--muted)">₹2.5L – ₹5L</td>
+            <td><span class="rank-badge rank-silver">High</span></td>
+            <td><a href="register.html" class="btn btn-outline-gold btn-sm">Apply →</a></td>
+          </tr>
+          <tr>
+            <td><div class="track-name">🎨 Frontend Developer</div><div class="track-duration">Review in 5–7 days</div></td>
+            <td><div class="track-fee">₹99</div></td>
+            <td><div style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="skill-pill">React/Vue</span><span class="skill-pill">TypeScript</span><span class="skill-pill">CSS/Tailwind</span></div></td>
+            <td style="font-size:.875rem;color:var(--muted)">₹3L – ₹8L</td>
+            <td><span class="rank-badge rank-gold">Very High</span></td>
+            <td><a href="register.html" class="btn btn-outline-gold btn-sm">Apply →</a></td>
+          </tr>
+          <tr>
+            <td><div class="track-name">⚙️ Backend Developer</div><div class="track-duration">Review in 5–7 days</div></td>
+            <td><div class="track-fee">₹149</div></td>
+            <td><div style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="skill-pill">Node.js/Java</span><span class="skill-pill">REST APIs</span><span class="skill-pill">Databases</span></div></td>
+            <td style="font-size:.875rem;color:var(--muted)">₹4L – ₹10L</td>
+            <td><span class="rank-badge rank-gold">Very High</span></td>
+            <td><a href="register.html" class="btn btn-outline-gold btn-sm">Apply →</a></td>
+          </tr>
+          <tr style="border:1px solid var(--gold);background:rgba(212,168,67,0.03)">
+            <td><div class="track-name">🚀 Full Stack Developer</div><div class="track-duration" style="color:var(--gold)">⭐ Most Popular</div></td>
+            <td><div class="track-fee">₹199</div></td>
+            <td><div style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="skill-pill">React</span><span class="skill-pill">Node.js</span><span class="skill-pill">MySQL/MongoDB</span></div></td>
+            <td style="font-size:.875rem;color:var(--muted)">₹4L – ₹12L</td>
+            <td><span class="rank-badge rank-platinum">Highest</span></td>
+            <td><a href="register.html" class="btn btn-gold btn-sm">Apply →</a></td>
+          </tr>
+          <tr>
+            <td><div class="track-name">🐍 Python Developer</div><div class="track-duration">Review in 5–7 days</div></td>
+            <td><div class="track-fee">₹149</div></td>
+            <td><div style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="skill-pill">Python</span><span class="skill-pill">Django/Flask</span><span class="skill-pill">Scripting</span></div></td>
+            <td style="font-size:.875rem;color:var(--muted)">₹3.5L – ₹9L</td>
+            <td><span class="rank-badge rank-gold">Very High</span></td>
+            <td><a href="register.html" class="btn btn-outline-gold btn-sm">Apply →</a></td>
+          </tr>
+          <tr>
+            <td><div class="track-name">🔐 Cybersecurity Analyst</div><div class="track-duration">Review in 7–10 days</div></td>
+            <td><div class="track-fee">₹249</div></td>
+            <td><div style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="skill-pill">Networking</span><span class="skill-pill">Ethical Hacking</span><span class="skill-pill">SIEM</span></div></td>
+            <td style="font-size:.875rem;color:var(--muted)">₹4L – ₹14L</td>
+            <td><span class="rank-badge rank-gold">Very High</span></td>
+            <td><a href="register.html" class="btn btn-outline-gold btn-sm">Apply →</a></td>
+          </tr>
+          <tr>
+            <td><div class="track-name">📊 Data Analyst</div><div class="track-duration">Review in 5–7 days</div></td>
+            <td><div class="track-fee">₹199</div></td>
+            <td><div style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="skill-pill">Python/R</span><span class="skill-pill">SQL</span><span class="skill-pill">Power BI/Tableau</span></div></td>
+            <td style="font-size:.875rem;color:var(--muted)">₹3.5L – ₹10L</td>
+            <td><span class="rank-badge rank-gold">High</span></td>
+            <td><a href="register.html" class="btn btn-outline-gold btn-sm">Apply →</a></td>
+          </tr>
+          <tr>
+            <td><div class="track-name">✏️ UI/UX Designer</div><div class="track-duration">Review in 5–7 days</div></td>
+            <td><div class="track-fee">₹149</div></td>
+            <td><div style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="skill-pill">Figma</span><span class="skill-pill">User Research</span><span class="skill-pill">Prototyping</span></div></td>
+            <td style="font-size:.875rem;color:var(--muted)">₹3L – ₹8L</td>
+            <td><span class="rank-badge rank-silver">High</span></td>
+            <td><a href="register.html" class="btn btn-outline-gold btn-sm">Apply →</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Skill Assessments -->
+    <div class="section-header center" data-reveal>
+      <div class="section-tag">Skill Assessments</div>
+      <h2 class="section-title">Track-Specific Skill Tests</h2>
+      <p class="section-desc">Before your interview, you'll complete a 20-question skill assessment. Scores contribute to your final ranking.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem" data-reveal>
+      <div class="card" style="padding:1.5rem">
+        <div style="font-size:1.5rem;margin-bottom:.75rem">🌐</div>
+        <h4 style="font-size:.95rem;font-weight:600;margin-bottom:.5rem">Web Dev Assessment</h4>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:.75rem">HTML, CSS, JavaScript fundamentals, DOM manipulation, browser APIs.</p>
+        <div style="font-size:.78rem;color:var(--teal2)">20 questions · 25 minutes</div>
+      </div>
+      <div class="card" style="padding:1.5rem">
+        <div style="font-size:1.5rem;margin-bottom:.75rem">⚛️</div>
+        <h4 style="font-size:.95rem;font-weight:600;margin-bottom:.5rem">React / Frontend Test</h4>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:.75rem">React hooks, state management, component design, performance.</p>
+        <div style="font-size:.78rem;color:var(--teal2)">20 questions · 25 minutes</div>
+      </div>
+      <div class="card" style="padding:1.5rem">
+        <div style="font-size:1.5rem;margin-bottom:.75rem">🐍</div>
+        <h4 style="font-size:.95rem;font-weight:600;margin-bottom:.5rem">Python Assessment</h4>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:.75rem">Python core, OOP, file I/O, list comprehensions, debugging.</p>
+        <div style="font-size:.78rem;color:var(--teal2)">20 questions · 25 minutes</div>
+      </div>
+      <div class="card" style="padding:1.5rem">
+        <div style="font-size:1.5rem;margin-bottom:.75rem">🗄️</div>
+        <h4 style="font-size:.95rem;font-weight:600;margin-bottom:.5rem">SQL / Data Test</h4>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:.75rem">Joins, subqueries, window functions, normalization, indexing.</p>
+        <div style="font-size:.78rem;color:var(--teal2)">20 questions · 25 minutes</div>
+      </div>
+      <div class="card" style="padding:1.5rem">
+        <div style="font-size:1.5rem;margin-bottom:.75rem">🔐</div>
+        <h4 style="font-size:.95rem;font-weight:600;margin-bottom:.5rem">Cybersecurity Test</h4>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:.75rem">Network security, OWASP, cryptography, incident response.</p>
+        <div style="font-size:.78rem;color:var(--teal2)">20 questions · 30 minutes</div>
+      </div>
+      <div class="card" style="padding:1.5rem">
+        <div style="font-size:1.5rem;margin-bottom:.75rem">🎨</div>
+        <h4 style="font-size:.95rem;font-weight:600;margin-bottom:.5rem">UI/UX Design Test</h4>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:.75rem">Design principles, usability, accessibility, Figma scenarios.</p>
+        <div style="font-size:.78rem;color:var(--teal2)">20 questions · 25 minutes</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:3rem" data-reveal>
+      <a href="register.html" class="btn btn-gold btn-lg">Pick Your Track & Start →</a>
+    </div>
+  </div>
+</section>
+
+<footer style="background:var(--navy2);border-top:1px solid var(--border);padding:2rem 0">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+      <a href="index.html" class="nav-logo"><div class="logo-mark">G</div>GrowLoop <span>Verified</span></a>
+      <span style="font-size:.82rem;color:var(--muted)">© 2025 GrowLoop Verified. Made with ❤️ in India 🇮🇳</span>
+    </div>
+  </div>
+</footer>
+<div class="toast-container"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

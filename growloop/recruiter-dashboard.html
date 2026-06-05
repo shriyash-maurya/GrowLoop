@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recruiter Dashboard — GrowLoop Verified</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-mark">G</div>GrowLoop <span>Verified</span></a>
+    <div class="nav-actions" style="margin-left:auto">
+      <div class="nav-badge">🏢 TechFlow Pvt. Ltd.</div>
+      <a href="login.html" class="btn btn-ghost btn-sm" onclick="return confirm('Log out?')">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="dashboard-layout" style="margin-top:70px">
+  <!-- Sidebar -->
+  <aside class="dash-sidebar">
+    <div class="dash-sidebar-header">
+      <div class="dash-user">
+        <div class="dash-av" style="background:linear-gradient(135deg,#0EA5A0,#14C4BF)">SR</div>
+        <div>
+          <div class="dash-user-name">Sunita Rao</div>
+          <div class="dash-user-track">Head of HR</div>
+        </div>
+      </div>
+    </div>
+    <nav class="dash-nav">
+      <div class="dash-nav-section">
+        <div class="dash-nav-label">Hiring</div>
+        <div class="dash-nav-item active" data-view="rdashboard" onclick="rdashSwitch('rdashboard')"><span class="icon">🏠</span> Dashboard</div>
+        <div class="dash-nav-item" data-view="rsearch" onclick="rdashSwitch('rsearch')"><span class="icon">🔍</span> Search Talent</div>
+        <div class="dash-nav-item" data-view="rshortlist" onclick="rdashSwitch('rshortlist')"><span class="icon">⭐</span> Shortlisted <span style="margin-left:auto;background:var(--gold);color:var(--navy);font-size:.65rem;font-weight:700;padding:.1rem .45rem;border-radius:100px">2</span></div>
+        <div class="dash-nav-item" data-view="rmessages" onclick="rdashSwitch('rmessages')"><span class="icon">💬</span> Messages</div>
+      </div>
+      <div class="dash-nav-section">
+        <div class="dash-nav-label">Account</div>
+        <div class="dash-nav-item" data-view="rcompany" onclick="rdashSwitch('rcompany')"><span class="icon">🏢</span> Company Profile</div>
+        <div class="dash-nav-item" data-view="rplan" onclick="rdashSwitch('rplan')"><span class="icon">💳</span> Subscription</div>
+        <div class="dash-nav-item" onclick="if(confirm('Log out?'))window.location.href='login.html'"><span class="icon">↩</span> Logout</div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dash-content">
+    <div class="dash-header">
+      <h1 id="rdash-page-title">Recruiter Dashboard</h1>
+      <div style="display:flex;gap:.75rem">
+        <button class="btn btn-outline-gold btn-sm" onclick="rdashSwitch('rsearch')">🔍 Search Talent</button>
+        <button class="btn btn-gold btn-sm" onclick="rdashSwitch('rplan')">Growth Plan Active ✓</button>
+      </div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div id="rdash-rdashboard" class="dash-view">
+      <!-- Plan Banner -->
+      <div style="background:linear-gradient(135deg,rgba(14,165,160,.12),rgba(212,168,67,.08));border:1px solid rgba(14,165,160,.3);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap">
+        <div style="font-size:2.5rem">💎</div>
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:1rem;margin-bottom:.25rem">Growth Plan — Active</div>
+          <div style="font-size:.875rem;color:var(--muted)">Access to <strong style="color:var(--white)">75 verified candidates</strong> · Expires <strong style="color:var(--white)">Dec 31, 2025</strong> · 18 candidates viewed so far</div>
+        </div>
+        <a href="pricing.html#recruiter" class="btn btn-teal btn-sm">Upgrade to Enterprise →</a>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="sc-label">Candidates Accessed</div>
+          <div class="sc-value" data-counter="18">0</div>
+          <div class="sc-sub">of 75 allowed</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label">Shortlisted</div>
+          <div class="sc-value" data-counter="2">0</div>
+          <div class="sc-sub">Ready for interview</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label">Messages Sent</div>
+          <div class="sc-value" data-counter="4">0</div>
+          <div class="sc-sub">To candidates</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label">Responses Received</div>
+          <div class="sc-value" data-counter="3">0</div>
+          <div class="sc-sub">75% response rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label">Days Remaining</div>
+          <div class="sc-value" data-counter="28">0</div>
+          <div class="sc-sub">On current plan</div>
+        </div>
+      </div>
+
+      <!-- Recent Shortlists & Quick Search -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:.5rem">
+        <div class="card" style="padding:1.5rem">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem">⭐ Shortlisted Candidates</h3>
+          <div style="display:flex;flex-direction:column;gap:.85rem">
+            <div style="display:flex;align-items:center;gap:.85rem;padding:.85rem;background:var(--gold-pale);border:1px solid var(--border2);border-radius:var(--radius-sm);cursor:pointer" onclick="rdashSwitch('rshortlist')">
+              <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#D4A843,#F0C060);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:.85rem;color:var(--navy);flex-shrink:0">AK</div>
+              <div style="flex:1"><div style="font-size:.875rem;font-weight:600">Aryan Kumar</div><div style="font-size:.75rem;color:var(--muted)">Full Stack · Score: pending</div></div>
+              <span class="rank-badge rank-gold">GOLD est.</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:.85rem;padding:.85rem;background:var(--gold-pale);border:1px solid var(--border2);border-radius:var(--radius-sm);cursor:pointer" onclick="rdashSwitch('rshortlist')">
+              <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#EC4899,#F472B6);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:.85rem;color:#fff;flex-shrink:0">SP</div>
+              <div style="flex:1"><div style="font-size:.875rem;font-weight:600">Sneha Patel</div><div style="font-size:.75rem;color:var(--muted)">UI/UX Designer · Score: 95/100</div></div>
+              <span class="rank-badge rank-platinum">PLATINUM</span>
+            </div>
+          </div>
+          <button class="btn btn-outline-gold btn-sm" style="width:100%;margin-top:1rem" onclick="rdashSwitch('rsearch')">Find More Candidates →</button>
+        </div>
+        <div class="card" style="padding:1.5rem">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem">📊 Talent Pool Breakdown</h3>
+          <div style="display:flex;flex-direction:column;gap:.75rem">
+            <div><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.3rem"><span>Full Stack Developer</span><span style="color:var(--gold)">312 verified</span></div><div style="background:var(--navy4);border-radius:3px;height:5px"><div style="width:85%;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:3px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.3rem"><span>Python Developer</span><span style="color:var(--gold)">248 verified</span></div><div style="background:var(--navy4);border-radius:3px;height:5px"><div style="width:68%;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:3px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.3rem"><span>Data Analyst</span><span style="color:var(--gold)">195 verified</span></div><div style="background:var(--navy4);border-radius:3px;height:5px"><div style="width:53%;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:3px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.3rem"><span>UI/UX Designer</span><span style="color:var(--gold)">187 verified</span></div><div style="background:var(--navy4);border-radius:3px;height:5px"><div style="width:51%;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:3px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.3rem"><span>Cybersecurity Analyst</span><span style="color:var(--gold)">143 verified</span></div><div style="background:var(--navy4);border-radius:3px;height:5px"><div style="width:39%;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:3px"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH TALENT -->
+    <div id="rdash-rsearch" class="dash-view hidden">
+      <div class="search-filters" style="margin-bottom:1.5rem">
+        <div class="filter-row">
+          <div class="filter-group">
+            <label class="form-label">Career Track</label>
+            <select class="form-control" id="r-filter-track" onchange="rFilterCandidates()">
+              <option value="">All Tracks</option>
+              <option value="full stack">Full Stack Developer</option>
+              <option value="frontend">Frontend Developer</option>
+              <option value="backend">Backend Developer</option>
+              <option value="python">Python Developer</option>
+              <option value="data">Data Analyst</option>
+              <option value="cybersecurity">Cybersecurity Analyst</option>
+              <option value="uiux">UI/UX Designer</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="form-label">Minimum Rank</label>
+            <select class="form-control" id="r-filter-rank" onchange="rFilterCandidates()">
+              <option value="">Any Rank</option>
+              <option value="platinum">💎 Platinum (90+)</option>
+              <option value="gold">🥇 Gold (80–89)</option>
+              <option value="silver">🥈 Silver (70–79)</option>
+              <option value="bronze">🥉 Bronze (60+)</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="form-label">Availability</label>
+            <select class="form-control" id="r-filter-avail" onchange="rFilterCandidates()">
+              <option value="">Any</option>
+              <option value="available">Immediately Available</option>
+              <option value="notice">On Notice Period</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="form-label">Min Score</label>
+            <select class="form-control" id="r-filter-score" onchange="rFilterCandidates()">
+              <option value="0">Any Score</option>
+              <option value="60">60+</option>
+              <option value="70">70+</option>
+              <option value="80">80+</option>
+              <option value="90">90+</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button class="btn btn-gold" onclick="rFilterCandidates()">Apply Filters</button>
+          </div>
+        </div>
+        <div style="margin-top:.75rem;font-size:.82rem;color:var(--muted)" id="r-results-count">Showing all verified candidates</div>
+      </div>
+      <div class="candidates-grid" id="r-candidates-grid"></div>
+    </div>
+
+    <!-- SHORTLISTED -->
+    <div id="rdash-rshortlist" class="dash-view hidden">
+      <div style="display:flex;flex-direction:column;gap:1.25rem" id="shortlist-container"></div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div id="rdash-rmessages" class="dash-view hidden">
+      <div style="max-width:700px;display:flex;flex-direction:column;gap:1rem">
+        <div class="card" style="padding:1.5rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+            <div><div style="font-weight:600">Aryan Kumar</div><div style="font-size:.78rem;color:var(--muted)">Full Stack Developer · Sent 2 hours ago</div></div>
+            <span style="font-size:.72rem;background:rgba(14,165,160,.15);color:var(--teal2);border:1px solid rgba(14,165,160,.3);padding:.15rem .6rem;border-radius:100px">Replied</span>
+          </div>
+          <div style="font-size:.875rem;color:var(--muted);margin-bottom:.75rem;padding:.85rem;background:var(--navy3);border-radius:var(--radius-sm)">Hello Aryan, we reviewed your GrowLoop verified profile and are interested in discussing a Full Stack Developer opening at ₹7 LPA...</div>
+          <button class="btn btn-gold btn-sm" onclick="openModal('send-msg-modal')">View Thread →</button>
+        </div>
+        <div class="card" style="padding:1.5rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+            <div><div style="font-weight:600">Sneha Patel</div><div style="font-size:.78rem;color:var(--muted)">UI/UX Designer · Sent 1 day ago</div></div>
+            <span style="font-size:.72rem;background:rgba(245,158,11,.15);color:#FCD34D;border:1px solid rgba(245,158,11,.3);padding:.15rem .6rem;border-radius:100px">Awaiting Reply</span>
+          </div>
+          <div style="font-size:.875rem;color:var(--muted);margin-bottom:.75rem;padding:.85rem;background:var(--navy3);border-radius:var(--radius-sm)">Hi Sneha! Your Platinum score in UI/UX is exceptional. We have a Senior Product Designer role. Would you be open to chatting?</div>
+          <button class="btn btn-ghost btn-sm" onclick="showToast('Reminder sent to Sneha','success')">Send Reminder</button>
+        </div>
+        <button class="btn btn-gold" onclick="openModal('send-msg-modal')">+ Compose New Message</button>
+      </div>
+    </div>
+
+    <!-- COMPANY PROFILE -->
+    <div id="rdash-rcompany" class="dash-view hidden">
+      <div style="max-width:680px">
+        <div class="card" style="padding:2rem">
+          <div class="form-section">
+            <div class="form-section-title"><span>01</span> Company Information</div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Company Name</label><input type="text" class="form-control" value="TechFlow Pvt. Ltd."></div>
+              <div class="form-group"><label class="form-label">Website</label><input type="url" class="form-control" value="https://techflow.in"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Industry</label>
+                <select class="form-control"><option selected>Technology</option><option>Fintech</option><option>E-Commerce</option></select>
+              </div>
+              <div class="form-group"><label class="form-label">Company Size</label>
+                <select class="form-control"><option>1–10</option><option selected>11–50</option><option>51–200</option></select>
+              </div>
+            </div>
+            <div class="form-group"><label class="form-label">About Company</label><textarea class="form-control" rows="3">TechFlow builds SaaS products for SMEs. We are a 30-person team backed by Sequoia India, growing 3× YoY.</textarea></div>
+          </div>
+          <div class="form-section">
+            <div class="form-section-title"><span>02</span> HR Contact</div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Your Name</label><input type="text" class="form-control" value="Sunita Rao"></div>
+              <div class="form-group"><label class="form-label">Designation</label><input type="text" class="form-control" value="Head of Talent Acquisition"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Work Email</label><input type="email" class="form-control" value="hr@techflow.in" disabled style="opacity:.6"></div>
+          </div>
+          <button class="btn btn-gold" onclick="showToast('Company profile updated!','success')">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBSCRIPTION -->
+    <div id="rdash-rplan" class="dash-view hidden">
+      <div style="max-width:620px">
+        <div style="background:var(--gold-pale);border:1px solid var(--border2);border-radius:var(--radius);padding:2rem;margin-bottom:1.5rem">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem">
+            <div><div style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Current Plan</div><div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--gold)">Growth</div></div>
+            <div class="rank-badge rank-gold" style="font-size:.8rem;padding:.25rem .75rem">ACTIVE</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:.875rem">
+            <div><div style="color:var(--muted);font-size:.75rem">Amount Paid</div><div style="font-weight:600">₹5,000</div></div>
+            <div><div style="color:var(--muted);font-size:.75rem">Candidate Limit</div><div style="font-weight:600">75 profiles</div></div>
+            <div><div style="color:var(--muted);font-size:.75rem">Started</div><div style="font-weight:600">Nov 1, 2025</div></div>
+            <div><div style="color:var(--muted);font-size:.75rem">Expires</div><div style="font-weight:600">Dec 31, 2025</div></div>
+            <div><div style="color:var(--muted);font-size:.75rem">Candidates Viewed</div><div style="font-weight:600">18 of 75</div></div>
+            <div><div style="color:var(--muted);font-size:.75rem">Days Remaining</div><div style="font-weight:600;color:var(--teal2)">28 days</div></div>
+          </div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem">Upgrade to Enterprise</h3>
+          <div class="pricing-card" style="padding:1.5rem">
+            <div class="plan-name">Enterprise</div>
+            <div class="plan-price"><sup>₹</sup>10,000</div>
+            <ul class="plan-features">
+              <li><span class="check">✓</span> <strong>Unlimited</strong> candidate profiles</li>
+              <li><span class="check">✓</span> Interview recording access</li>
+              <li><span class="check">✓</span> Priority 24hr support</li>
+              <li><span class="check">✓</span> Custom screening criteria</li>
+              <li><span class="check">✓</span> Dedicated account manager</li>
+              <li><span class="check">✓</span> 90-day access</li>
+            </ul>
+            <button class="btn btn-gold btn-full" onclick="showToast('Sales team will contact you within 24 hours!','success')">Contact Sales for Enterprise →</button>
+          </div>
+        </div>
+        <div class="card" style="padding:1.5rem">
+          <h4 style="font-size:.9rem;font-weight:700;margin-bottom:1rem">Payment History</h4>
+          <table style="width:100%;border-collapse:collapse;font-size:.82rem">
+            <thead><tr><th style="text-align:left;padding:.5rem;color:var(--muted);border-bottom:1px solid var(--border)">Plan</th><th style="text-align:left;padding:.5rem;color:var(--muted);border-bottom:1px solid var(--border)">Amount</th><th style="text-align:left;padding:.5rem;color:var(--muted);border-bottom:1px solid var(--border)">Date</th><th style="text-align:left;padding:.5rem;color:var(--muted);border-bottom:1px solid var(--border)">Status</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:.6rem .5rem">Growth Plan</td><td style="padding:.6rem .5rem;color:var(--gold)">₹5,000</td><td style="padding:.6rem .5rem;color:var(--muted)">Nov 1, 2025</td><td style="padding:.6rem .5rem"><span style="background:rgba(14,165,160,.12);color:var(--teal2);border:1px solid rgba(14,165,160,.3);font-size:.7rem;padding:.15rem .5rem;border-radius:100px">Paid</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Send Message Modal -->
+<div class="modal-overlay" id="send-msg-modal">
+  <div class="modal">
+    <div class="modal-header"><h3>💬 Send Message</h3><button class="modal-close" onclick="closeModal('send-msg-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">To (Candidate)</label><input type="text" class="form-control" placeholder="Search candidate name..." value="Aryan Kumar"></div>
+      <div class="form-group"><label class="form-label">Subject</label><input type="text" class="form-control" placeholder="Re: Full Stack Developer Opening" value="Interview Invitation — Full Stack Developer at TechFlow"></div>
+      <div class="form-group"><label class="form-label">Message</label>
+        <textarea class="form-control" rows="5">Hi Aryan,
+
+Thank you for your interest. We'd love to schedule a 30-minute video call to discuss the Full Stack Developer role at TechFlow.
+
+We offer ₹7 LPA + ESOPs for this role. Please let us know your availability this week.
+
+Best regards,
+Sunita Rao | HR, TechFlow</textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('send-msg-modal')">Cancel</button>
+      <button class="btn btn-gold" onclick="showToast('Message sent successfully!','success');closeModal('send-msg-modal')">Send Message →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="js/main.js"></script>
+<script>
+const rCandidates = [
+  { initials:'AK', bg:'linear-gradient(135deg,#D4A843,#F0C060)', name:'Aryan Kumar', track:'Full Stack Developer', score:92, rank:'platinum', rankLabel:'💎 Platinum', skills:['React','Node.js','MySQL','TypeScript'], avail:'available', exp:'1 yr' },
+  { initials:'PS', bg:'linear-gradient(135deg,#0EA5A0,#14C4BF)', name:'Priya Sharma', track:'Python Developer', score:90, rank:'platinum', rankLabel:'💎 Platinum', skills:['Python','Django','PostgreSQL','REST APIs'], avail:'available', exp:'6 mo' },
+  { initials:'RM', bg:'linear-gradient(135deg,#8B5CF6,#A78BFA)', name:'Rahul Mishra', track:'Data Analyst', score:78, rank:'silver', rankLabel:'🥈 Silver', skills:['Python','SQL','Tableau','Excel'], avail:'notice', exp:'Fresher' },
+  { initials:'SP', bg:'linear-gradient(135deg,#EC4899,#F472B6)', name:'Sneha Patel', track:'UI/UX Designer', score:95, rank:'platinum', rankLabel:'💎 Platinum', skills:['Figma','User Research','Prototyping','Adobe XD'], avail:'available', exp:'1 yr' },
+  { initials:'KS', bg:'linear-gradient(135deg,#F59E0B,#FCD34D)', name:'Karan Singh', track:'Cybersecurity Analyst', score:83, rank:'gold', rankLabel:'🥇 Gold', skills:['Network Security','Kali Linux','OWASP','Python'], avail:'notice', exp:'6 mo' },
+  { initials:'MJ', bg:'linear-gradient(135deg,#10B981,#34D399)', name:'Meera Joshi', track:'Frontend Developer', score:76, rank:'silver', rankLabel:'🥈 Silver', skills:['React','TypeScript','Tailwind CSS','Next.js'], avail:'available', exp:'Fresher' },
+  { initials:'VK', bg:'linear-gradient(135deg,#6366F1,#A5B4FC)', name:'Vikram Kumar', track:'Backend Developer', score:88, rank:'gold', rankLabel:'🥇 Gold', skills:['Node.js','Express','MongoDB','AWS'], avail:'available', exp:'1 yr' },
+  { initials:'AN', bg:'linear-gradient(135deg,#EF4444,#FCA5A5)', name:'Ankit Nair', track:'Full Stack Developer', score:81, rank:'gold', rankLabel:'🥇 Gold', skills:['React','Django','PostgreSQL','Docker'], avail:'notice', exp:'8 mo' },
+];
+
+const shortlisted = ['Aryan Kumar','Sneha Patel'];
+
+function renderRCandidates(list) {
+  const g = document.getElementById('r-candidates-grid');
+  if (!g) return;
+  g.innerHTML = list.map(c => `
+    <div class="candidate-card" data-track="${c.track.toLowerCase()}" data-rank="${c.rank}" data-avail="${c.avail}" data-score="${c.score}">
+      <div class="cc-header">
+        <div class="cc-av" style="background:${c.bg}">${c.initials}<div class="cc-verified-dot">✦</div></div>
+        <div><div class="cc-name">${c.name}</div><div class="cc-track">${c.track} · ${c.exp} exp</div></div>
+      </div>
+      <div class="cc-score-row">
+        <div><div class="cc-score-big">${c.score}</div><div style="font-size:.72rem;color:var(--muted)">/100 Verified Score</div></div>
+        <span class="rank-badge rank-${c.rank}">${c.rankLabel}</span>
+      </div>
+      <div class="cc-skills">${c.skills.map(s=>`<span class="skill-pill">${s}</span>`).join('')}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.75rem;gap:.5rem">
+        <div class="cc-availability"><span class="avail-dot avail-${c.avail}"></span>${c.avail==='available'?'Available Now':'On Notice'}</div>
+        <div style="display:flex;gap:.4rem">
+          <button class="btn btn-ghost btn-sm" onclick="shortlistCandidate('${c.name}',this)">
+            ${shortlisted.includes(c.name)?'⭐ Listed':'☆ Shortlist'}
+          </button>
+          <button class="btn btn-gold btn-sm" onclick="openContactModal('${c.name}')">Contact</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderShortlist() {
+  const c = document.getElementById('shortlist-container');
+  if (!c) return;
+  const slist = rCandidates.filter(cd => shortlisted.includes(cd.name));
+  if (!slist.length) { c.innerHTML = '<div style="text-align:center;padding:3rem;color:var(--muted)">No candidates shortlisted yet.</div>'; return; }
+  c.innerHTML = slist.map(cd => `
+    <div class="card" style="padding:1.5rem">
+      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+        <div class="cc-av" style="background:${cd.bg};width:56px;height:56px;font-size:1.1rem">${cd.initials}<div class="cc-verified-dot">✦</div></div>
+        <div style="flex:1">
+          <div style="font-size:1.05rem;font-weight:700;margin-bottom:.2rem">${cd.name}</div>
+          <div style="font-size:.82rem;color:var(--muted)">${cd.track} · Score: ${cd.score}/100</div>
+          <div class="cc-skills" style="margin-top:.5rem">${cd.skills.slice(0,3).map(s=>`<span class="skill-pill">${s}</span>`).join('')}</div>
+        </div>
+        <div style="text-align:right">
+          <span class="rank-badge rank-${cd.rank}" style="display:block;margin-bottom:.5rem">${cd.rankLabel}</span>
+          <div class="cc-availability" style="justify-content:flex-end"><span class="avail-dot avail-${cd.avail}"></span>${cd.avail==='available'?'Available':'On Notice'}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:.75rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)">
+        <button class="btn btn-gold btn-sm" onclick="openContactModal('${cd.name}')">Send Interview Invite</button>
+        <button class="btn btn-ghost btn-sm" onclick="showToast('${cd.name} removed from shortlist','info')">Remove</button>
+        <button class="btn btn-ghost btn-sm" onclick="showToast('Notes saved','success')">Add Notes</button>
+      </div>
+    </div>`).join('');
+}
+
+function shortlistCandidate(name, btn) {
+  if (!shortlisted.includes(name)) {
+    shortlisted.push(name);
+    btn.textContent = '⭐ Listed';
+    showToast(name + ' added to shortlist!','success');
+  } else {
+    shortlisted.splice(shortlisted.indexOf(name),1);
+    btn.textContent = '☆ Shortlist';
+    showToast(name + ' removed from shortlist','info');
+  }
+}
+
+function openContactModal(name) {
+  document.querySelector('#send-msg-modal input').value = name;
+  openModal('send-msg-modal');
+}
+
+function rFilterCandidates() {
+  const track = document.getElementById('r-filter-track').value.toLowerCase();
+  const rank  = document.getElementById('r-filter-rank').value.toLowerCase();
+  const avail = document.getElementById('r-filter-avail').value.toLowerCase();
+  const score = parseInt(document.getElementById('r-filter-score').value) || 0;
+  const filtered = rCandidates.filter(c =>
+    (!track || c.track.toLowerCase().includes(track)) &&
+    (!rank  || c.rank === rank) &&
+    (!avail || c.avail === avail) &&
+    (c.score >= score)
+  );
+  renderRCandidates(filtered);
+  document.getElementById('r-results-count').textContent = `Showing ${filtered.length} verified candidates`;
+}
+
+function rdashSwitch(view) {
+  document.querySelectorAll('.dash-view').forEach(v => v.classList.add('hidden'));
+  document.querySelectorAll('.dash-nav-item').forEach(n => n.classList.remove('active'));
+  const el = document.getElementById('rdash-' + view);
+  if (el) el.classList.remove('hidden');
+  document.querySelectorAll('.dash-nav-item').forEach(n => { if (n.dataset.view === view) n.classList.add('active'); });
+  const titles = { rdashboard:'Recruiter Dashboard', rsearch:'Search Verified Talent', rshortlist:'Shortlisted Candidates', rmessages:'Messages', rcompany:'Company Profile', rplan:'Subscription & Billing' };
+  document.getElementById('rdash-page-title').textContent = titles[view] || view;
+  if (view === 'rsearch') renderRCandidates(rCandidates);
+  if (view === 'rshortlist') renderShortlist();
+}
+
+rdashSwitch('rdashboard');
+</script>
+</body>
+</html>

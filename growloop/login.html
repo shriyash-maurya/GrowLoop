@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — GrowLoop Verified</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-mark">G</div>GrowLoop <span>Verified</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="tracks.html">Career Tracks</a></li>
+      <li><a href="recruiters.html">For Recruiters</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="register.html" class="btn btn-gold btn-sm">Create Account →</a>
+    </div>
+    <div class="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" style="display:none">
+    <a href="index.html">Home</a><a href="how-it-works.html">How It Works</a>
+    <a href="tracks.html">Career Tracks</a><a href="recruiters.html">For Recruiters</a>
+    <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border)">
+      <a href="register.html" class="btn btn-gold btn-full">Create Account →</a>
+    </div>
+  </div>
+</nav>
+
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:6rem 1rem 3rem;background:var(--navy)">
+  <div style="width:100%;max-width:440px">
+
+    <div style="text-align:center;margin-bottom:2rem">
+      <a href="index.html" class="nav-logo" style="display:inline-flex;justify-content:center;margin-bottom:1rem">
+        <div class="logo-mark">G</div>GrowLoop <span>Verified</span>
+      </a>
+      <h1 style="font-size:1.6rem;font-weight:700;margin-bottom:.4rem">Welcome back</h1>
+      <p style="color:var(--muted);font-size:.875rem">Log in to your GrowLoop account</p>
+    </div>
+
+    <div class="auth-toggle mb-3">
+      <button id="login-tab-stu" class="active" onclick="setLoginRole('student')">Student</button>
+      <button id="login-tab-rec" onclick="setLoginRole('recruiter')">Recruiter</button>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-card-body">
+        <div class="form-group">
+          <label class="form-label">Email Address <span class="req">*</span></label>
+          <input type="email" class="form-control" id="login-email" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password <span class="req">*</span></label>
+          <input type="password" class="form-control" id="login-pass" placeholder="Your password">
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:1.25rem">
+          <a href="#" style="font-size:.82rem;color:var(--gold)">Forgot password?</a>
+        </div>
+
+        <div id="login-error" style="background:rgba(252,129,129,.08);border:1px solid rgba(252,129,129,.25);border-radius:var(--radius-sm);padding:.75rem 1rem;font-size:.82rem;color:#FC8181;margin-bottom:1rem;display:none">
+          Incorrect email or password. Please try again.
+        </div>
+
+        <button class="btn btn-gold btn-full btn-lg" onclick="doLogin()">Log In →</button>
+
+        <div style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border);text-align:center;font-size:.85rem;color:var(--muted)">
+          Don't have an account? <a href="register.html" style="color:var(--gold);font-weight:600">Create one →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo credentials box -->
+    <div style="margin-top:1.25rem;background:var(--navy3);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:1rem;font-size:.8rem;color:var(--muted)">
+      <div style="color:var(--gold);font-weight:600;margin-bottom:.4rem">Demo credentials</div>
+      <div>Student: <span style="color:var(--white)">demo@student.com</span> / <span style="color:var(--white)">Demo@1234</span></div>
+      <div>Recruiter: <span style="color:var(--white)">hr@company.com</span> / <span style="color:var(--white)">Demo@1234</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="js/main.js"></script>
+<script>
+let loginRole = 'student';
+function setLoginRole(r) {
+  loginRole = r;
+  document.getElementById('login-tab-stu').classList.toggle('active', r === 'student');
+  document.getElementById('login-tab-rec').classList.toggle('active', r === 'recruiter');
+}
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const errEl = document.getElementById('login-error');
+  if (!email || !pass) { errEl.style.display = 'block'; errEl.textContent = 'Please enter email and password.'; return; }
+  // Demo logins
+  const validLogins = [
+    { email:'demo@student.com', pass:'Demo@1234', role:'student' },
+    { email:'hr@company.com', pass:'Demo@1234', role:'recruiter' },
+  ];
+  const match = validLogins.find(u => u.email === email && u.pass === pass);
+  if (!match && email !== 'admin@growloop.com') { errEl.style.display = 'block'; errEl.textContent = 'Incorrect email or password.'; return; }
+  errEl.style.display = 'none';
+  showToast('Login successful! Redirecting...', 'success');
+  setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+</script>
+</body>
+</html>

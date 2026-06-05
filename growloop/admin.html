@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — GrowLoop Verified</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.admin-badge{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:#FC8181;border-radius:100px;padding:.2rem .75rem;font-size:.72rem;font-weight:700;letter-spacing:.06em}
+.status-chip{font-size:.7rem;padding:.2rem .6rem;border-radius:100px;font-weight:600}
+.chip-review{background:rgba(245,158,11,.12);color:#FCD34D;border:1px solid rgba(245,158,11,.3)}
+.chip-approved{background:rgba(14,165,160,.12);color:var(--teal2);border:1px solid rgba(14,165,160,.3)}
+.chip-rejected{background:rgba(239,68,68,.12);color:#FC8181;border:1px solid rgba(239,68,68,.3)}
+.chip-pending{background:rgba(148,163,184,.12);color:#94A3B8;border:1px solid rgba(148,163,184,.3)}
+.admin-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.admin-table th{padding:.75rem 1rem;text-align:left;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--border2);background:rgba(212,168,67,.04)}
+.admin-table td{padding:.85rem 1rem;border-bottom:1px solid var(--border);vertical-align:middle}
+.admin-table tr:hover td{background:rgba(212,168,67,.02)}
+</style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-mark">G</div>GrowLoop <span>Verified</span></a>
+    <div class="nav-actions" style="margin-left:auto">
+      <div class="admin-badge">🛡️ ADMIN PANEL</div>
+      <a href="login.html" class="btn btn-ghost btn-sm" onclick="return confirm('Log out?')">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="dashboard-layout" style="margin-top:70px">
+  <aside class="dash-sidebar">
+    <div class="dash-sidebar-header">
+      <div class="dash-user">
+        <div class="dash-av" style="background:linear-gradient(135deg,#EF4444,#FCA5A5)">AD</div>
+        <div><div class="dash-user-name">Admin User</div><div class="dash-user-track">Platform Administrator</div></div>
+      </div>
+    </div>
+    <nav class="dash-nav">
+      <div class="dash-nav-section">
+        <div class="dash-nav-label">Overview</div>
+        <div class="dash-nav-item active" data-view="aoverview" onclick="adSwitch('aoverview')"><span class="icon">📊</span> Dashboard</div>
+        <div class="dash-nav-item" data-view="aapplications" onclick="adSwitch('aapplications')"><span class="icon">📋</span> Applications <span style="margin-left:auto;background:#FCD34D;color:var(--navy);font-size:.65rem;font-weight:700;padding:.1rem .45rem;border-radius:100px">4</span></div>
+      </div>
+      <div class="dash-nav-section">
+        <div class="dash-nav-label">Management</div>
+        <div class="dash-nav-item" data-view="ausers" onclick="adSwitch('ausers')"><span class="icon">👥</span> Users</div>
+        <div class="dash-nav-item" data-view="arecruiters" onclick="adSwitch('arecruiters')"><span class="icon">🏢</span> Recruiters</div>
+        <div class="dash-nav-item" data-view="arefunds" onclick="adSwitch('arefunds')"><span class="icon">💸</span> Refunds</div>
+        <div class="dash-nav-item" data-view="arevenue" onclick="adSwitch('arevenue')"><span class="icon">💰</span> Revenue</div>
+      </div>
+      <div class="dash-nav-section">
+        <div class="dash-nav-label">Tools</div>
+        <div class="dash-nav-item" data-view="afraud" onclick="adSwitch('afraud')"><span class="icon">🔍</span> Fraud Reports</div>
+        <div class="dash-nav-item" onclick="if(confirm('Log out?'))window.location.href='login.html'"><span class="icon">↩</span> Logout</div>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="dash-content">
+    <div class="dash-header">
+      <h1 id="admin-page-title">Admin Dashboard</h1>
+      <div style="display:flex;gap:.75rem">
+        <button class="btn btn-outline-gold btn-sm" onclick="showToast('Report exported!','success')">Export CSV</button>
+        <button class="btn btn-gold btn-sm" onclick="adSwitch('aapplications')">Pending Reviews →</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD OVERVIEW -->
+    <div id="admin-aoverview" class="dash-view">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="sc-label">Total Students</div><div class="sc-value" data-counter="2408">0</div><div class="sc-sub">Registered</div></div>
+        <div class="stat-card"><div class="sc-label">Verified Profiles</div><div class="sc-value" data-counter="1847">0</div><div class="sc-sub">Live in talent pool</div></div>
+        <div class="stat-card"><div class="sc-label">Pending Review</div><div class="sc-value" style="color:#FCD34D" data-counter="4">0</div><div class="sc-sub">Need action</div></div>
+        <div class="stat-card"><div class="sc-label">Total Companies</div><div class="sc-value" data-counter="382">0</div><div class="sc-sub">Recruiter accounts</div></div>
+        <div class="stat-card"><div class="sc-label">Revenue (Dec)</div><div class="sc-value" style="color:var(--gold)">₹1.4L</div><div class="sc-sub">↑ 18% vs Nov</div></div>
+        <div class="stat-card"><div class="sc-label">Net Revenue</div><div class="sc-value">₹68K</div><div class="sc-sub">After refund reserve</div></div>
+      </div>
+
+      <!-- Mini charts -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;margin-top:.5rem">
+        <div class="card" style="padding:1.25rem">
+          <div style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:1rem">Applications by Status</div>
+          <div style="display:flex;flex-direction:column;gap:.6rem">
+            <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.25rem"><span>Under Review</span><span style="color:#FCD34D">4</span></div><div style="background:var(--navy4);border-radius:3px;height:5px"><div style="width:12%;height:100%;background:#FCD34D;border-radius:3px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.25rem"><span>Interview Scheduled</span><span style="color:var(--teal2)">11</span></div><div style="background:var(--navy4);border-radius:3px;height:5px"><div style="width:33%;height:100%;background:var(--teal2);border-radius:3px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.25rem"><span>Approved</span><span style="color:var(--gold)">1,847</span></div><div style="background:var(--navy4);border-radius:3px;height:5px"><div style="width:95%;height:100%;background:var(--gold);border-radius:3px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.25rem"><span>Rejected</span><span style="color:#FC8181">23</span></div><div style="background:var(--navy4);border-radius:3px;height:5px"><div style="width:8%;height:100%;background:#FC8181;border-radius:3px"></div></div></div>
+          </div>
+        </div>
+        <div class="card" style="padding:1.25rem">
+          <div style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:1rem">Top Tracks This Month</div>
+          <div style="display:flex;flex-direction:column;gap:.6rem">
+            <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.25rem"><span>Full Stack Dev</span><span style="color:var(--gold)">312</span></div><div style="background:var(--navy4);border-radius:3px;height:5px"><div style="width:85%;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:3px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.25rem"><span>Python Dev</span><span style="color:var(--gold)">248</span></div><div style="background:var(--navy4);border-radius:3px;height:5px"><div style="width:67%;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:3px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.25rem"><span>Data Analyst</span><span style="color:var(--gold)">195</span></div><div style="background:var(--navy4);border-radius:3px;height:5px"><div style="width:53%;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:3px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.25rem"><span>Cybersecurity</span><span style="color:var(--gold)">143</span></div><div style="background:var(--navy4);border-radius:3px;height:5px"><div style="width:38%;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:3px"></div></div></div>
+          </div>
+        </div>
+        <div class="card" style="padding:1.25rem">
+          <div style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:1rem">Revenue by Source</div>
+          <div style="display:flex;flex-direction:column;gap:.65rem">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem"><span>Student Fees</span><span style="color:var(--gold);font-weight:600">₹68,450</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem"><span>Recruiter Plans</span><span style="color:var(--gold);font-weight:600">₹72,000</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem"><span>Refund Reserve</span><span style="color:#FC8181;font-weight:600">−₹41,200</span></div>
+            <div style="border-top:1px solid var(--border);padding-top:.65rem;display:flex;justify-content:space-between;align-items:center;font-size:.9rem;font-weight:700"><span>Net Revenue</span><span style="color:var(--teal2)">₹99,250</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPLICATIONS -->
+    <div id="admin-aapplications" class="dash-view hidden">
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead>
+            <tr><th>Student</th><th>Track</th><th>Paid</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="applications-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div id="admin-ausers" class="dash-view hidden">
+      <div style="display:flex;gap:1rem;margin-bottom:1.25rem;flex-wrap:wrap">
+        <input type="text" class="form-control" placeholder="Search by name or email..." style="max-width:300px" oninput="filterUsers(this.value)">
+        <select class="form-control" style="max-width:180px" onchange="filterUserRole(this.value)">
+          <option value="">All Roles</option>
+          <option value="student">Students</option>
+          <option value="recruiter">Recruiters</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="admin-table" id="users-table">
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>City</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RECRUITERS -->
+    <div id="admin-arecruiters" class="dash-view hidden">
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead><tr><th>Company</th><th>HR Name</th><th>Plan</th><th>Paid</th><th>Candidates Viewed</th><th>Expires</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div style="font-weight:600">TechFlow Pvt. Ltd.</div><div style="font-size:.75rem;color:var(--muted)">techflow.in</div></td>
+              <td>Sunita Rao<div style="font-size:.75rem;color:var(--muted)">hr@techflow.in</div></td>
+              <td><span class="status-chip chip-approved">Growth</span></td>
+              <td style="color:var(--gold);font-weight:600">₹5,000</td>
+              <td>18 / 75</td>
+              <td>Dec 31, 2025</td>
+              <td><button class="btn btn-ghost btn-sm" onclick="showToast('TechFlow account details opened','info')">View</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- REFUNDS -->
+    <div id="admin-arefunds" class="dash-view hidden">
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead><tr><th>Student</th><th>Track</th><th>Paid</th><th>Refund Amt</th><th>Requested</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>No refund requests yet</td>
+              <td colspan="6" style="color:var(--muted)">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:1.5rem;padding:1.25rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)">
+        <div style="font-size:.875rem;font-weight:600;margin-bottom:.5rem">Refund Policy Reminder</div>
+        <p style="font-size:.82rem;color:var(--muted);line-height:1.65">Students who have been live for 2+ months without placement are eligible. Refund: 70–80% of fee. Platform retains ₹50 (₹199 track), ₹37 (₹149 track), ₹29 (₹99 track). Profile stays active post-refund.</p>
+      </div>
+    </div>
+
+    <!-- REVENUE -->
+    <div id="admin-arevenue" class="dash-view hidden">
+      <div class="stats-grid" style="margin-bottom:1.5rem">
+        <div class="stat-card"><div class="sc-label">Total Revenue</div><div class="sc-value" style="color:var(--gold)">₹2.84L</div><div class="sc-sub">All time</div></div>
+        <div class="stat-card"><div class="sc-label">Net Revenue</div><div class="sc-value">₹1.62L</div><div class="sc-sub">After refund reserve</div></div>
+        <div class="stat-card"><div class="sc-label">Refund Reserve</div><div class="sc-value" style="color:#FC8181">₹1.22L</div><div class="sc-sub">Set aside for refunds</div></div>
+        <div class="stat-card"><div class="sc-label">Actual Refunds Paid</div><div class="sc-value" style="color:#FC8181">₹12,400</div><div class="sc-sub">6 refunds processed</div></div>
+      </div>
+      <div class="card" style="padding:1.5rem">
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1.25rem">Revenue by Source</h3>
+        <table class="admin-table">
+          <thead><tr><th>Source</th><th>Transactions</th><th>Gross</th><th>Net Revenue</th></tr></thead>
+          <tbody>
+            <tr><td>Student Verification Fees</td><td>1,847</td><td style="color:var(--gold)">₹3,12,000</td><td style="color:var(--teal2)">₹89,500</td></tr>
+            <tr><td>Recruiter Plans</td><td>382</td><td style="color:var(--gold)">₹9,82,000</td><td style="color:var(--teal2)">₹9,82,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FRAUD -->
+    <div id="admin-afraud" class="dash-view hidden">
+      <div style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.5rem">
+        <h3 style="font-size:1rem;font-weight:700;color:#FC8181;margin-bottom:.75rem">🚨 Fraud Detection Protocol</h3>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;font-size:.875rem">
+          <div><div style="font-weight:600;margin-bottom:.25rem">AI Code Detection</div><div style="color:var(--muted);font-size:.8rem">Checks for GPT/Copilot-generated code in repos</div></div>
+          <div><div style="font-weight:600;margin-bottom:.25rem">Repo Plagiarism</div><div style="color:var(--muted);font-size:.8rem">Detects copied GitHub repositories</div></div>
+          <div><div style="font-weight:600;margin-bottom:.25rem">Certificate Auth</div><div style="color:var(--muted);font-size:.8rem">Verifies credential IDs with issuer APIs</div></div>
+          <div><div style="font-weight:600;margin-bottom:.25rem">Experience Claims</div><div style="color:var(--muted);font-size:.8rem">Cross-references LinkedIn & GitHub history</div></div>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead><tr><th>Student</th><th>Type</th><th>Description</th><th>Action</th><th>Date</th></tr></thead>
+          <tbody>
+            <tr><td>No fraud reports</td><td colspan="4" style="color:var(--muted)">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Score Submission Modal -->
+<div class="modal-overlay" id="score-modal">
+  <div class="modal">
+    <div class="modal-header"><h3>📊 Submit Verification Score</h3><button class="modal-close" onclick="closeModal('score-modal')">✕</button></div>
+    <div class="modal-body">
+      <div id="score-student-name" style="font-weight:600;margin-bottom:1.25rem;color:var(--gold)"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Projects Score <span style="color:var(--muted)">(max 35)</span></label><input type="number" class="form-control" id="sc-projects" min="0" max="35" value="32"></div>
+        <div class="form-group"><label class="form-label">Technical Score <span style="color:var(--muted)">(max 30)</span></label><input type="number" class="form-control" id="sc-technical" min="0" max="30" value="26"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Communication <span style="color:var(--muted)">(max 15)</span></label><input type="number" class="form-control" id="sc-comm" min="0" max="15" value="13"></div>
+        <div class="form-group"><label class="form-label">GitHub Activity <span style="color:var(--muted)">(max 10)</span></label><input type="number" class="form-control" id="sc-github" min="0" max="10" value="8"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Learning Consistency <span style="color:var(--muted)">(max 10)</span></label><input type="number" class="form-control" id="sc-consistency" min="0" max="10" value="7"></div>
+      <div style="background:var(--gold-pale);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:1rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <span style="font-size:.875rem;font-weight:600">Total Score</span>
+        <span style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold)" id="total-score-preview">86/100</span>
+      </div>
+      <div class="form-group"><label class="form-label">Interviewer Notes</label><textarea class="form-control" rows="3" placeholder="Summary of interview performance..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('score-modal')">Cancel</button>
+      <button class="btn btn-gold" onclick="approveApplication()">Approve & Publish Profile</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="js/main.js"></script>
+<script>
+const adminApps = [
+  { id:1, name:'Aryan Kumar', email:'aryan@college.edu', track:'Full Stack Developer', paid:'₹199', status:'under_review', date:'Dec 2, 2025', city:'Varanasi' },
+  { id:2, name:'Meera Joshi', email:'meera@email.com', track:'Frontend Developer', paid:'₹99', status:'interview_scheduled', date:'Dec 1, 2025', city:'Mumbai' },
+  { id:3, name:'Ravi Shankar', email:'ravi@email.com', track:'Python Developer', paid:'₹149', status:'under_review', date:'Nov 30, 2025', city:'Chennai' },
+  { id:4, name:'Divya Menon', email:'divya@email.com', track:'Data Analyst', paid:'₹199', status:'interview_scheduled', date:'Nov 29, 2025', city:'Kochi' },
+  { id:5, name:'Priya Sharma', email:'priya@email.com', track:'Python Developer', paid:'₹149', status:'approved', date:'Oct 20, 2025', city:'Pune' },
+  { id:6, name:'Rahul Mishra', email:'rahul@email.com', track:'Data Analyst', paid:'₹199', status:'approved', date:'Oct 8, 2025', city:'Bangalore' },
+];
+
+const adminUsers = [
+  { name:'Aryan Kumar', email:'aryan@college.edu', role:'student', city:'Varanasi', joined:'Nov 28, 2025', active:true },
+  { name:'Priya Sharma', email:'priya@email.com', role:'student', city:'Pune', joined:'Oct 15, 2025', active:true },
+  { name:'Rahul Mishra', email:'rahul@email.com', role:'student', city:'Bangalore', joined:'Oct 1, 2025', active:true },
+  { name:'Sneha Patel', email:'sneha@email.com', role:'student', city:'Ahmedabad', joined:'Nov 1, 2025', active:true },
+  { name:'Karan Singh', email:'karan@email.com', role:'student', city:'Delhi', joined:'Sep 10, 2025', active:true },
+  { name:'Sunita Rao', email:'hr@techflow.in', role:'recruiter', city:'Bangalore', joined:'Nov 1, 2025', active:true },
+];
+
+const statusMap = {
+  under_review:       {label:'Under Review', cls:'chip-review'},
+  interview_scheduled:{label:'Interview Set', cls:'chip-approved'},
+  approved:           {label:'Approved', cls:'chip-approved'},
+  rejected:           {label:'Rejected', cls:'chip-rejected'},
+  payment_done:       {label:'Payment Done', cls:'chip-pending'},
+};
+
+function renderApplications() {
+  const tb = document.getElementById('applications-tbody');
+  if (!tb) return;
+  tb.innerHTML = adminApps.map(a => {
+    const s = statusMap[a.status] || {label:a.status,cls:'chip-pending'};
+    const canScore = a.status === 'interview_scheduled';
+    const canReject = a.status === 'under_review' || a.status === 'interview_scheduled';
+    return `<tr>
+      <td><div style="font-weight:600">${a.name}</div><div style="font-size:.75rem;color:var(--muted)">${a.email} · ${a.city}</div></td>
+      <td>${a.track}</td>
+      <td style="color:var(--gold);font-weight:600">${a.paid}</td>
+      <td><span class="status-chip ${s.cls}">${s.label}</span></td>
+      <td style="color:var(--muted);font-size:.8rem">${a.date}</td>
+      <td style="display:flex;gap:.4rem;flex-wrap:wrap">
+        ${canScore ? `<button class="btn btn-gold btn-sm" onclick="openScoreModal('${a.name}')">Submit Score</button>` : ''}
+        ${a.status==='under_review' ? `<button class="btn btn-teal btn-sm" onclick="scheduleInterview('${a.name}')">Schedule Interview</button>` : ''}
+        ${canReject ? `<button class="btn btn-ghost btn-sm" onclick="rejectApp('${a.name}')">Reject</button>` : ''}
+        ${a.status==='approved' ? `<button class="btn btn-ghost btn-sm" onclick="showToast('Viewing profile of ${a.name}','info')">View Profile</button>` : ''}
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function renderUsers(list) {
+  const tb = document.getElementById('users-tbody');
+  if (!tb) return;
+  tb.innerHTML = (list || adminUsers).map(u => `
+    <tr>
+      <td><div style="font-weight:600">${u.name}</div></td>
+      <td style="color:var(--muted);font-size:.82rem">${u.email}</td>
+      <td><span class="status-chip ${u.role==='recruiter'?'chip-approved':'chip-pending'}">${u.role}</span></td>
+      <td style="color:var(--muted);font-size:.82rem">${u.city}</td>
+      <td style="color:var(--muted);font-size:.82rem">${u.joined}</td>
+      <td><span class="status-chip chip-approved">Active</span></td>
+      <td><button class="btn btn-ghost btn-sm" onclick="showToast('Viewing user: ${u.name}','info')">View</button></td>
+    </tr>`).join('');
+}
+
+function filterUsers(q) {
+  const filtered = adminUsers.filter(u => u.name.toLowerCase().includes(q.toLowerCase()) || u.email.toLowerCase().includes(q.toLowerCase()));
+  renderUsers(filtered);
+}
+function filterUserRole(role) {
+  const filtered = role ? adminUsers.filter(u => u.role === role) : adminUsers;
+  renderUsers(filtered);
+}
+
+function openScoreModal(name) {
+  document.getElementById('score-student-name').textContent = 'Scoring: ' + name;
+  updateScorePreview();
+  openModal('score-modal');
+}
+
+function updateScorePreview() {
+  const p = parseInt(document.getElementById('sc-projects')?.value)||0;
+  const t = parseInt(document.getElementById('sc-technical')?.value)||0;
+  const c = parseInt(document.getElementById('sc-comm')?.value)||0;
+  const g = parseInt(document.getElementById('sc-github')?.value)||0;
+  const co = parseInt(document.getElementById('sc-consistency')?.value)||0;
+  const total = p+t+c+g+co;
+  const el = document.getElementById('total-score-preview');
+  if (el) {
+    el.textContent = total + '/100';
+    el.style.color = total >= 90 ? '#D4B8E0' : total >= 80 ? 'var(--gold)' : total >= 70 ? '#94A3B8' : '#CD853F';
+  }
+}
+
+['sc-projects','sc-technical','sc-comm','sc-github','sc-consistency'].forEach(id => {
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', updateScorePreview);
+  }, 500);
+});
+
+function approveApplication() {
+  closeModal('score-modal');
+  showToast('Application approved! Profile is now live in talent pool. ✅', 'success', 5000);
+}
+function scheduleInterview(name) {
+  showToast('Interview scheduled for ' + name + '. Email sent. 📅', 'success');
+}
+function rejectApp(name) {
+  if (confirm('Reject application for ' + name + '?')) {
+    showToast(name + '\'s application rejected. Email sent with feedback.', 'info');
+  }
+}
+
+function adSwitch(view) {
+  document.querySelectorAll('.dash-view').forEach(v => v.classList.add('hidden'));
+  document.querySelectorAll('.dash-nav-item').forEach(n => n.classList.remove('active'));
+  const el = document.getElementById('admin-' + view);
+  if (el) el.classList.remove('hidden');
+  document.querySelectorAll('.dash-nav-item').forEach(n => { if (n.dataset.view === view) n.classList.add('active'); });
+  const titles = {
+    aoverview:'Admin Dashboard', aapplications:'Verification Applications',
+    ausers:'User Management', arecruiters:'Recruiter Accounts',
+    arefunds:'Refund Requests', arevenue:'Revenue Analytics', afraud:'Fraud Reports'
+  };
+  document.getElementById('admin-page-title').textContent = titles[view] || view;
+  if (view === 'aapplications') renderApplications();
+  if (view === 'ausers') renderUsers();
+}
+
+adSwitch('aoverview');
+</script>
+</body>
+</html>

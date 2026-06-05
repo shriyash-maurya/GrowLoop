@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — GrowLoop Verified</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-mark">G</div>GrowLoop <span>Verified</span></a>
+    <div class="nav-actions" style="margin-left:auto">
+      <div class="nav-badge">✦ Verified Student</div>
+      <a href="login.html" class="btn btn-ghost btn-sm" onclick="return confirm('Log out?')">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="dashboard-layout" style="margin-top:70px">
+  <!-- Sidebar -->
+  <aside class="dash-sidebar">
+    <div class="dash-sidebar-header">
+      <div class="dash-user">
+        <div class="dash-av">AK</div>
+        <div>
+          <div class="dash-user-name">Aryan Kumar</div>
+          <div class="dash-user-track">Full Stack Developer</div>
+        </div>
+      </div>
+    </div>
+    <nav class="dash-nav">
+      <div class="dash-nav-section">
+        <div class="dash-nav-label">Overview</div>
+        <div class="dash-nav-item active" data-view="overview" onclick="dashSwitch('overview')"><span class="icon">🏠</span> Dashboard</div>
+        <div class="dash-nav-item" data-view="profile" onclick="dashSwitch('profile')"><span class="icon">👤</span> My Profile</div>
+        <div class="dash-nav-item" data-view="verification" onclick="dashSwitch('verification')"><span class="icon">✦</span> Verification Status</div>
+      </div>
+      <div class="dash-nav-section">
+        <div class="dash-nav-label">My Content</div>
+        <div class="dash-nav-item" data-view="projects" onclick="dashSwitch('projects')"><span class="icon">🚀</span> Projects</div>
+        <div class="dash-nav-item" data-view="skills" onclick="dashSwitch('skills')"><span class="icon">⚡</span> Skills</div>
+        <div class="dash-nav-item" data-view="certificates" onclick="dashSwitch('certificates')"><span class="icon">🏅</span> Certificates</div>
+      </div>
+      <div class="dash-nav-section">
+        <div class="dash-nav-label">Opportunities</div>
+        <div class="dash-nav-item" data-view="messages" onclick="dashSwitch('messages')"><span class="icon">💬</span> Messages <span style="margin-left:auto;background:var(--gold);color:var(--navy);font-size:.65rem;font-weight:700;padding:.1rem .45rem;border-radius:100px">2</span></div>
+        <div class="dash-nav-item" data-view="scorecard" onclick="dashSwitch('scorecard')"><span class="icon">📊</span> My Scorecard</div>
+      </div>
+      <div class="dash-nav-section">
+        <div class="dash-nav-label">Account</div>
+        <div class="dash-nav-item" onclick="showToast('Settings coming soon','info')"><span class="icon">⚙️</span> Settings</div>
+        <div class="dash-nav-item" onclick="if(confirm('Log out?'))window.location.href='login.html'"><span class="icon">↩</span> Logout</div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dash-content">
+    <div class="dash-header">
+      <h1 id="dash-page-title">Dashboard</h1>
+      <div style="display:flex;gap:.75rem">
+        <button class="btn btn-outline-gold btn-sm" onclick="dashSwitch('profile')">Edit Profile</button>
+        <button class="btn btn-gold btn-sm" onclick="showToast('Public profile link copied!','success')">Share Profile 🔗</button>
+      </div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div id="dash-overview" class="dash-view">
+
+      <!-- Verification Status Banner -->
+      <div style="background:linear-gradient(135deg,rgba(212,168,67,.12),rgba(14,165,160,.08));border:1px solid var(--border2);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap">
+        <div style="font-size:2.5rem">⏳</div>
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:1rem;margin-bottom:.25rem">Verification In Progress</div>
+          <div style="font-size:.875rem;color:var(--muted)">Your profile is under manual review. Technical interview scheduled for <strong style="color:var(--white)">Dec 12, 2025 at 3:00 PM IST</strong>.</div>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="dashSwitch('verification')">View Progress →</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="sc-label">Verification Status</div>
+          <div class="sc-value" style="font-size:1.2rem;color:var(--gold)">In Review</div>
+          <div class="sc-sub">Step 3 of 6</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label">Profile Views</div>
+          <div class="sc-value" data-counter="47">0</div>
+          <div class="sc-sub">Since going live</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label">Recruiter Interest</div>
+          <div class="sc-value" data-counter="3">0</div>
+          <div class="sc-sub">Recruiters viewed profile</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label">Profile Completeness</div>
+          <div class="sc-value">88%</div>
+          <div class="sc-sub">Add more to improve score</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label">Career Track</div>
+          <div class="sc-value" style="font-size:1.1rem">Full Stack</div>
+          <div class="sc-sub">Fee Paid: ₹199</div>
+        </div>
+      </div>
+
+      <!-- Verification Progress -->
+      <div style="margin-bottom:1.5rem">
+        <div class="verify-steps">
+          <div class="vs-item done"><div class="vs-circle">✓</div><div class="vs-label">Registration</div></div>
+          <div class="vs-item done"><div class="vs-circle">✓</div><div class="vs-label">Payment</div></div>
+          <div class="vs-item current"><div class="vs-circle">3</div><div class="vs-label">Manual Review</div></div>
+          <div class="vs-item"><div class="vs-circle">4</div><div class="vs-label">Interview</div></div>
+          <div class="vs-item"><div class="vs-circle">5</div><div class="vs-label">Scoring</div></div>
+          <div class="vs-item"><div class="vs-circle">6</div><div class="vs-label">Live!</div></div>
+        </div>
+      </div>
+
+      <!-- Tips & Messages -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+        <div class="card" style="padding:1.5rem">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem">💡 Improve Your Score</h3>
+          <div style="display:flex;flex-direction:column;gap:.75rem">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:.65rem;background:var(--navy3);border-radius:var(--radius-sm)">
+              <span style="font-size:.82rem">Add 1 more project</span>
+              <span style="font-size:.75rem;color:var(--gold)">+5 pts</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:.65rem;background:var(--navy3);border-radius:var(--radius-sm)">
+              <span style="font-size:.82rem">Connect LinkedIn</span>
+              <span style="font-size:.75rem;color:var(--gold)">+2 pts</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:.65rem;background:var(--navy3);border-radius:var(--radius-sm)">
+              <span style="font-size:.82rem">Add 1 more certificate</span>
+              <span style="font-size:.75rem;color:var(--gold)">+3 pts</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:.65rem;background:var(--navy3);border-radius:var(--radius-sm)">
+              <span style="font-size:.82rem">Push code to GitHub (3+ commits/week)</span>
+              <span style="font-size:.75rem;color:var(--gold)">+4 pts</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="padding:1.5rem">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;cursor:pointer" onclick="dashSwitch('messages')">💬 Recent Messages <span style="background:var(--gold);color:var(--navy);font-size:.65rem;font-weight:700;padding:.1rem .45rem;border-radius:100px;margin-left:auto">2 new</span></h3>
+          <div style="display:flex;flex-direction:column;gap:.75rem">
+            <div style="padding:.85rem;background:var(--gold-pale);border:1px solid var(--border2);border-radius:var(--radius-sm);cursor:pointer" onclick="dashSwitch('messages')">
+              <div style="font-size:.82rem;font-weight:600;margin-bottom:.2rem">TechFlow Pvt. Ltd. 🏢</div>
+              <div style="font-size:.78rem;color:var(--muted)">We reviewed your profile and would like to schedule an interview...</div>
+              <div style="font-size:.7rem;color:var(--muted);margin-top:.35rem">2 hours ago</div>
+            </div>
+            <div style="padding:.85rem;background:var(--navy3);border-radius:var(--radius-sm);border:1px solid var(--border);cursor:pointer" onclick="dashSwitch('messages')">
+              <div style="font-size:.82rem;font-weight:600;margin-bottom:.2rem">GrowLoop Team 🔔</div>
+              <div style="font-size:.78rem;color:var(--muted)">Your technical interview is confirmed for Dec 12 at 3 PM...</div>
+              <div style="font-size:.7rem;color:var(--muted);margin-top:.35rem">1 day ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VERIFICATION STATUS -->
+    <div id="dash-verification" class="dash-view hidden">
+      <div style="max-width:700px">
+        <div class="verify-steps" style="margin-bottom:2rem">
+          <div class="vs-item done"><div class="vs-circle">✓</div><div class="vs-label">Registration</div></div>
+          <div class="vs-item done"><div class="vs-circle">✓</div><div class="vs-label">Payment</div></div>
+          <div class="vs-item current"><div class="vs-circle">3</div><div class="vs-label">Manual Review</div></div>
+          <div class="vs-item"><div class="vs-circle">4</div><div class="vs-label">Interview</div></div>
+          <div class="vs-item"><div class="vs-circle">5</div><div class="vs-label">Scoring</div></div>
+          <div class="vs-item"><div class="vs-circle">6</div><div class="vs-label">Live!</div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div style="display:flex;gap:1rem;align-items:flex-start;padding:1.25rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)">
+            <div style="width:36px;height:36px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:700;font-size:.9rem;flex-shrink:0">✓</div>
+            <div><div style="font-weight:600;margin-bottom:.25rem">Registration Complete</div><div style="font-size:.82rem;color:var(--muted)">Account created and career track selected.</div><div style="font-size:.72rem;color:var(--teal2);margin-top:.25rem">Nov 28, 2025</div></div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;padding:1.25rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)">
+            <div style="width:36px;height:36px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:700;font-size:.9rem;flex-shrink:0">✓</div>
+            <div><div style="font-weight:600;margin-bottom:.25rem">Payment Confirmed</div><div style="font-size:.82rem;color:var(--muted)">₹199 received for Full Stack Developer verification.</div><div style="font-size:.72rem;color:var(--teal2);margin-top:.25rem">Nov 28, 2025 · Txn ID: RZPY2847391</div></div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;padding:1.25rem;background:var(--gold-pale);border:1px solid var(--border2);border-radius:var(--radius)">
+            <div style="width:36px;height:36px;background:var(--navy3);border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700;font-size:.9rem;flex-shrink:0;animation:pulse-anim 2s infinite">3</div>
+            <div><div style="font-weight:600;margin-bottom:.25rem;color:var(--gold)">Manual Review — In Progress</div><div style="font-size:.82rem;color:var(--muted)">Our team is reviewing your GitHub, projects, and certificates. Estimated completion: Dec 10, 2025.</div><div style="font-size:.72rem;color:var(--gold);margin-top:.25rem">Started Dec 2, 2025 · 3 of 7 checks complete</div></div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;padding:1.25rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);opacity:.5">
+            <div style="width:36px;height:36px;background:var(--navy3);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;font-size:.9rem;flex-shrink:0">4</div>
+            <div><div style="font-weight:600;margin-bottom:.25rem">Technical Interview</div><div style="font-size:.82rem;color:var(--muted)">Scheduled: Dec 12, 2025 at 3:00 PM IST. Google Meet link will be sent via email.</div></div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;padding:1.25rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);opacity:.4">
+            <div style="width:36px;height:36px;background:var(--navy3);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;font-size:.9rem;flex-shrink:0">5</div>
+            <div><div style="font-weight:600;margin-bottom:.25rem">Scoring & Rank Assignment</div><div style="font-size:.82rem;color:var(--muted)">Your score will be calculated within 24 hours of your interview.</div></div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;padding:1.25rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);opacity:.4">
+            <div style="width:36px;height:36px;background:var(--navy3);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;font-size:.9rem;flex-shrink:0">6</div>
+            <div><div style="font-weight:600;margin-bottom:.25rem">Profile Goes Live!</div><div style="font-size:.82rem;color:var(--muted)">Your verified profile becomes searchable in the talent database.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="dash-profile" class="dash-view hidden">
+      <div style="max-width:680px">
+        <div class="card" style="padding:2rem;margin-bottom:1.25rem">
+          <div class="form-section">
+            <div class="form-section-title"><span>01</span> Basic Info</div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-control" value="Aryan Kumar"></div>
+              <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-control" value="aryan@college.edu" disabled style="opacity:.5"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">City</label><input type="text" class="form-control" value="Varanasi, UP"></div>
+              <div class="form-group"><label class="form-label">Availability</label>
+                <select class="form-control"><option selected>Immediately Available</option><option>On Notice (15 days)</option><option>On Notice (30 days)</option><option>Not Available</option></select>
+              </div>
+            </div>
+            <div class="form-group"><label class="form-label">Professional Summary</label><textarea class="form-control" rows="3">Full Stack Developer with 1+ year of hands-on experience building React + Node.js applications. Passionate about clean code and scalable architectures.</textarea></div>
+          </div>
+          <div class="form-section">
+            <div class="form-section-title"><span>02</span> Links</div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">GitHub</label><input type="url" class="form-control" value="https://github.com/aryan_dev"></div>
+              <div class="form-group"><label class="form-label">LinkedIn</label><input type="url" class="form-control" value="https://linkedin.com/in/aryan-kumar"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Portfolio Website</label><input type="url" class="form-control" value="https://aryandev.in"></div>
+          </div>
+          <button class="btn btn-gold" onclick="showToast('Profile saved successfully!','success')">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div id="dash-projects" class="dash-view hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem">
+        <div style="font-size:.9rem;color:var(--muted)">3 projects added</div>
+        <button class="btn btn-gold btn-sm" onclick="openModal('add-project-modal')">+ Add Project</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem" id="proj-list">
+        <div class="card" style="padding:1.25rem;display:flex;align-items:center;gap:1.25rem">
+          <div style="width:52px;height:52px;background:linear-gradient(135deg,var(--navy3),var(--navy4));border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0">🛒</div>
+          <div style="flex:1"><div style="font-weight:600;margin-bottom:.2rem">E-Commerce Platform</div><div style="font-size:.82rem;color:var(--muted)">React · Node.js · MySQL · Stripe payments. Full shopping cart, admin panel, order tracking.</div><div style="display:flex;gap:.4rem;margin-top:.5rem"><span class="skill-pill">React</span><span class="skill-pill">Node.js</span><span class="skill-pill">MySQL</span></div></div>
+          <div style="display:flex;flex-direction:column;gap:.4rem;align-items:flex-end"><span style="font-size:.72rem;padding:.15rem .55rem;border-radius:100px;background:rgba(14,165,160,.12);color:var(--teal2);border:1px solid rgba(14,165,160,.25)">✓ Verified</span><button class="btn btn-ghost btn-sm" onclick="showToast('Edit mode','info')">Edit</button></div>
+        </div>
+        <div class="card" style="padding:1.25rem;display:flex;align-items:center;gap:1.25rem">
+          <div style="width:52px;height:52px;background:linear-gradient(135deg,var(--navy3),var(--navy4));border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0">📊</div>
+          <div style="flex:1"><div style="font-weight:600;margin-bottom:.2rem">Student Analytics Dashboard</div><div style="font-size:.82rem;color:var(--muted)">React + D3.js data visualization platform for tracking student performance.</div><div style="display:flex;gap:.4rem;margin-top:.5rem"><span class="skill-pill">React</span><span class="skill-pill">D3.js</span><span class="skill-pill">REST API</span></div></div>
+          <div style="display:flex;flex-direction:column;gap:.4rem;align-items:flex-end"><span style="font-size:.72rem;padding:.15rem .55rem;border-radius:100px;background:rgba(14,165,160,.12);color:var(--teal2);border:1px solid rgba(14,165,160,.25)">✓ Verified</span><button class="btn btn-ghost btn-sm">Edit</button></div>
+        </div>
+        <div class="card" style="padding:1.25rem;display:flex;align-items:center;gap:1.25rem">
+          <div style="width:52px;height:52px;background:linear-gradient(135deg,var(--navy3),var(--navy4));border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0">🤖</div>
+          <div style="flex:1"><div style="font-weight:600;margin-bottom:.2rem">AI Resume Builder</div><div style="font-size:.82rem;color:var(--muted)">Python Flask app that uses OpenAI API to generate ATS-optimized resumes from plain text.</div><div style="display:flex;gap:.4rem;margin-top:.5rem"><span class="skill-pill">Python</span><span class="skill-pill">Flask</span><span class="skill-pill">OpenAI API</span></div></div>
+          <div style="display:flex;flex-direction:column;gap:.4rem;align-items:flex-end"><span style="font-size:.72rem;padding:.15rem .55rem;border-radius:100px;background:rgba(245,158,11,.12);color:#FCD34D;border:1px solid rgba(245,158,11,.25)">⏳ Pending</span><button class="btn btn-ghost btn-sm">Edit</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div id="dash-skills" class="dash-view hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem">
+        <div style="font-size:.9rem;color:var(--muted)">7 skills listed</div>
+        <button class="btn btn-gold btn-sm" onclick="openModal('add-skill-modal')">+ Add Skill</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem" id="skills-grid-dash"></div>
+    </div>
+
+    <!-- CERTIFICATES -->
+    <div id="dash-certificates" class="dash-view hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem">
+        <div style="font-size:.9rem;color:var(--muted)">2 certificates added</div>
+        <button class="btn btn-gold btn-sm" onclick="openModal('add-cert-modal')">+ Add Certificate</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem">
+        <div class="card" style="padding:1.25rem;display:flex;align-items:center;gap:1.25rem">
+          <div style="font-size:2rem;flex-shrink:0">🏅</div>
+          <div style="flex:1"><div style="font-weight:600">Meta Front-End Developer Certificate</div><div style="font-size:.82rem;color:var(--muted)">Meta / Coursera · Issued Jan 2025</div><div style="font-size:.75rem;color:var(--teal2);margin-top:.2rem">Credential ID: 7X9KN4M2</div></div>
+          <span style="font-size:.72rem;padding:.15rem .55rem;border-radius:100px;background:rgba(14,165,160,.12);color:var(--teal2);border:1px solid rgba(14,165,160,.25)">✓ Authenticated</span>
+        </div>
+        <div class="card" style="padding:1.25rem;display:flex;align-items:center;gap:1.25rem">
+          <div style="font-size:2rem;flex-shrink:0">🏅</div>
+          <div style="flex:1"><div style="font-weight:600">AWS Cloud Practitioner</div><div style="font-size:.82rem;color:var(--muted)">Amazon Web Services · Issued Mar 2025</div><div style="font-size:.75rem;color:var(--teal2);margin-top:.2rem">Credential ID: AWS-CLF-8842K</div></div>
+          <span style="font-size:.72rem;padding:.15rem .55rem;border-radius:100px;background:rgba(14,165,160,.12);color:var(--teal2);border:1px solid rgba(14,165,160,.25)">✓ Authenticated</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCORECARD -->
+    <div id="dash-scorecard" class="dash-view hidden">
+      <div style="background:var(--gold-pale);border:1px solid var(--border2);border-radius:var(--radius);padding:2rem;margin-bottom:1.5rem;text-align:center">
+        <div style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Your Verified Score</div>
+        <div style="font-family:'Playfair Display',serif;font-size:5rem;font-weight:800;color:var(--gold);line-height:1">—</div>
+        <div style="font-size:.875rem;color:var(--muted);margin-top:.5rem">Score available after interview is completed</div>
+        <div class="rank-badge rank-gold" style="margin:.75rem auto 0;width:fit-content">Estimated: Gold Rank</div>
+      </div>
+      <div class="card" style="padding:1.5rem">
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1.25rem">Score Breakdown Preview</h3>
+        <table class="score-table">
+          <thead><tr><th>Category</th><th>Max Points</th><th>Estimated</th><th>Progress</th></tr></thead>
+          <tbody>
+            <tr><td>Projects</td><td style="color:var(--muted)">35</td><td style="color:var(--gold);font-weight:600">~32</td><td><div class="score-bar" style="width:120px"><div class="score-bar-fill" style="width:91%"></div></div></td></tr>
+            <tr><td>Technical Skills</td><td style="color:var(--muted)">30</td><td style="color:var(--gold);font-weight:600">TBD</td><td><div class="score-bar" style="width:120px"><div class="score-bar-fill" style="width:0%"></div></div></td></tr>
+            <tr><td>Communication</td><td style="color:var(--muted)">15</td><td style="color:var(--gold);font-weight:600">TBD</td><td><div class="score-bar" style="width:120px"><div class="score-bar-fill" style="width:0%"></div></div></td></tr>
+            <tr><td>GitHub Activity</td><td style="color:var(--muted)">10</td><td style="color:var(--gold);font-weight:600">~8</td><td><div class="score-bar" style="width:120px"><div class="score-bar-fill" style="width:80%"></div></div></td></tr>
+            <tr><td>Learning Consistency</td><td style="color:var(--muted)">10</td><td style="color:var(--gold);font-weight:600">~7</td><td><div class="score-bar" style="width:120px"><div class="score-bar-fill" style="width:70%"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div id="dash-messages" class="dash-view hidden">
+      <div style="display:flex;flex-direction:column;gap:1rem;max-width:700px">
+        <div style="background:var(--gold-pale);border:1px solid var(--border2);border-radius:var(--radius);padding:1.25rem;cursor:pointer">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.6rem">
+            <div style="font-weight:700">TechFlow Pvt. Ltd. 🏢</div>
+            <span style="font-size:.72rem;background:var(--gold);color:var(--navy);padding:.1rem .5rem;border-radius:100px;font-weight:700">NEW</span>
+          </div>
+          <p style="font-size:.875rem;color:var(--muted);line-height:1.65;margin-bottom:.75rem">Hello Aryan, we reviewed your GrowLoop verified profile and are very impressed with your Full Stack Developer score. We have a React + Node.js developer opening at ₹7 LPA. Would you be interested in a quick call this week?</p>
+          <div style="display:flex;gap:.75rem">
+            <button class="btn btn-gold btn-sm" onclick="showToast('Reply sent to TechFlow!','success')">Reply</button>
+            <button class="btn btn-ghost btn-sm">Decline</button>
+          </div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem">
+          <div style="display:flex;justify-content:space-between;margin-bottom:.6rem">
+            <div style="font-weight:700">GrowLoop Team 🔔</div>
+            <span style="font-size:.72rem;color:var(--muted)">1 day ago</span>
+          </div>
+          <p style="font-size:.875rem;color:var(--muted);line-height:1.65">Your technical interview is confirmed for <strong style="color:var(--white)">December 12, 2025 at 3:00 PM IST</strong>. A Google Meet link will be sent to your registered email 30 minutes before the session. Please ensure a stable internet connection and a quiet environment. Good luck!</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Add Project Modal -->
+<div class="modal-overlay" id="add-project-modal">
+  <div class="modal">
+    <div class="modal-header"><h3>🚀 Add Project</h3><button class="modal-close" onclick="closeModal('add-project-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Project Name <span class="req">*</span></label><input type="text" class="form-control" id="new-proj-name" placeholder="My Awesome Project"></div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-control" id="new-proj-desc" rows="3" placeholder="What does it do? What problem does it solve?"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">GitHub URL</label><input type="url" class="form-control" placeholder="https://github.com/..."></div>
+        <div class="form-group"><label class="form-label">Live Demo URL</label><input type="url" class="form-control" placeholder="https://..."></div>
+      </div>
+      <div class="form-group"><label class="form-label">Tech Stack (comma separated)</label><input type="text" class="form-control" id="new-proj-stack" placeholder="React, Node.js, MySQL"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('add-project-modal')">Cancel</button>
+      <button class="btn btn-gold" onclick="addProject()">Add Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Skill Modal -->
+<div class="modal-overlay" id="add-skill-modal">
+  <div class="modal">
+    <div class="modal-header"><h3>⚡ Add Skill</h3><button class="modal-close" onclick="closeModal('add-skill-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Skill Name <span class="req">*</span></label><input type="text" class="form-control" id="new-skill-name" placeholder="React, Python, Figma..."></div>
+      <div class="form-group"><label class="form-label">Level</label>
+        <select class="form-control" id="new-skill-level">
+          <option value="beginner">Beginner</option><option value="intermediate" selected>Intermediate</option>
+          <option value="advanced">Advanced</option><option value="expert">Expert</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Years of Experience</label>
+        <select class="form-control"><option>< 1 year</option><option>1 year</option><option>2 years</option><option>3+ years</option></select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('add-skill-modal')">Cancel</button>
+      <button class="btn btn-gold" onclick="addSkillDash()">Add Skill</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Certificate Modal -->
+<div class="modal-overlay" id="add-cert-modal">
+  <div class="modal">
+    <div class="modal-header"><h3>🏅 Add Certificate</h3><button class="modal-close" onclick="closeModal('add-cert-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Certificate Name <span class="req">*</span></label><input type="text" class="form-control" placeholder="AWS Cloud Practitioner"></div>
+      <div class="form-group"><label class="form-label">Issuing Organization</label><input type="text" class="form-control" placeholder="Amazon Web Services"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Issue Date</label><input type="date" class="form-control"></div>
+        <div class="form-group"><label class="form-label">Expiry Date</label><input type="date" class="form-control"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Credential ID</label><input type="text" class="form-control" placeholder="For authentication by our team"></div>
+      <div class="form-group"><label class="form-label">Credential URL</label><input type="url" class="form-control" placeholder="https://..."></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('add-cert-modal')">Cancel</button>
+      <button class="btn btn-gold" onclick="showToast('Certificate added!','success');closeModal('add-cert-modal')">Add Certificate</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="js/main.js"></script>
+<script>
+const skills = [
+  {name:'React.js',level:'Advanced',pct:80},{name:'JavaScript',level:'Expert',pct:95},
+  {name:'Node.js',level:'Intermediate',pct:60},{name:'Python',level:'Intermediate',pct:55},
+  {name:'MySQL',level:'Beginner',pct:35},{name:'Tailwind CSS',level:'Advanced',pct:85},
+  {name:'TypeScript',level:'Intermediate',pct:60},
+];
+function renderDashSkills() {
+  const g = document.getElementById('skills-grid-dash');
+  if (!g) return;
+  g.innerHTML = skills.map(s => `
+    <div class="card" style="padding:1.1rem">
+      <div style="font-weight:600;margin-bottom:.3rem">${s.name}</div>
+      <div style="font-size:.75rem;color:var(--muted);margin-bottom:.6rem">${s.level}</div>
+      <div style="background:var(--navy4);border-radius:3px;height:5px;overflow:hidden">
+        <div style="width:${s.pct}%;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:3px"></div>
+      </div>
+    </div>`).join('');
+}
+renderDashSkills();
+function addProject() {
+  const name = document.getElementById('new-proj-name').value.trim();
+  if (!name) { showToast('Enter a project name','error'); return; }
+  closeModal('add-project-modal');
+  showToast('Project "' + name + '" added! Pending review.','success');
+}
+function addSkillDash() {
+  const name = document.getElementById('new-skill-name').value.trim();
+  if (!name) { showToast('Enter a skill name','error'); return; }
+  const level = document.getElementById('new-skill-level').value;
+  const pcts = {beginner:25,intermediate:55,advanced:80,expert:95};
+  skills.unshift({name, level:level.charAt(0).toUpperCase()+level.slice(1), pct:pcts[level]});
+  renderDashSkills();
+  closeModal('add-skill-modal');
+  showToast('Skill "' + name + '" added!','success');
+}
+// Init dashboard
+dashSwitch('overview');
+</script>
+</body>
+</html>
